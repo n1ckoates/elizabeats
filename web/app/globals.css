@@ -9,11 +9,8 @@ body {
   margin: 0;
   padding: clamp(8px, 3vw, 32px) 12px;
   color: #2e404d;
-  font:
-    16px/1.5 "Lucida Grande",
-    Tahoma,
-    Arial,
-    sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
 }
 h1,
 h2,
@@ -22,13 +19,13 @@ p {
 }
 h1,
 h2 {
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-weight: 680;
   line-height: 1.2;
   color: #155f9c;
 }
 h1 {
-  font-size: 27px;
-  letter-spacing: -0.5px;
+  font-size: 29px;
+  letter-spacing: -0.45px;
 }
 h2 {
   font-size: 21px;

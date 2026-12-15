@@ -42,10 +42,8 @@
 .masthead b {
   display: block;
   padding: 6px 0 0 10px;
-  font:
-    700 17px "Trebuchet MS",
-    Arial,
-    sans-serif;
+  font-size: 17px;
+  line-height: 1.2;
   text-shadow:
     0 1px 2px #043c74,
     0 1px 5px #043c74,

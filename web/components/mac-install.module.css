@@ -96,10 +96,9 @@
   position: relative;
   display: block;
   color: #164f83;
-  font:
-    bold 18px/1.35 "Trebuchet MS",
-    Arial,
-    sans-serif;
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.35;
   margin-bottom: 3px;
 }
 .finder,

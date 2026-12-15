@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import { Source_Sans_3 } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Navigation } from "../components/navigation";
 import { repository } from "../lib/downloads";
 import "./globals.css";
 import styles from "./site.module.css";
+
+const sourceSans = Source_Sans_3({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +26,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className={sourceSans.className}>
         <div className={styles.site}>
           <header>
             <Link href="/" className={styles.masthead}>
