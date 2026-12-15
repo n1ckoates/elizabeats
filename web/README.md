@@ -8,11 +8,12 @@ The dev and build commands fetch the latest published GitHub release once.
 They use its tag, publication date (Pacific time), notes and download assets
 for both the homepage and the download page. Restart the dev server to pick
 up a release. Only development can reuse a local snapshot if GitHub is
-unavailable. A production build fails if any expected download is missing.
+unavailable. Vercel production builds fail if any expected download is
+missing. Local and preview builds show the planned download link without
+a size until the file is published.
 
-The site uses both Mac disk images as a pair. For older releases without
-DMGs, it shows the Mac ZIPs and their corresponding instructions. The Windows
-button opens the Microsoft Store, with a portable ZIP on the downloads page.
+Mac downloads are disk images for Apple Silicon and Intel. The Windows button
+opens the Microsoft Store, with a portable ZIP on the downloads page.
 The Finder illustration and disk image share `public/images/mac-install.svg`.
 Keep the arrow aligned with the icon positions in `../scripts/dmg-settings.py`.
 

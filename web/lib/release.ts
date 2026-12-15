@@ -1,7 +1,7 @@
 import { toString } from "mdast-util-to-string";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import type { Downloads } from "./downloads.ts";
+import { repository, type Downloads } from "./downloads.ts";
 
 export interface GitHubRelease {
   tag_name: string;
@@ -34,27 +34,25 @@ export function summarize(markdown: string) {
   };
 }
 
-export function parseRelease(release: GitHubRelease) {
+export function parseRelease(release: GitHubRelease, { preview = false } = {}) {
   function file(name: string) {
-    const asset = release.assets.find((a) => a.name === "Elizabeats-" + name);
-    if (!asset)
+    const filename = "Elizabeats-" + name;
+    const asset = release.assets.find((a) => a.name === filename);
+    if (!asset) {
+      // Let local and preview builds display upcoming downloads before publication.
+      if (preview)
+        return { url: repository + "/releases/latest/download/" + filename };
       throw new Error(`Missing download in ${release.tag_name}: ${name}`);
+    }
     return {
       url: asset.browser_download_url,
       size: (asset.size / 1_000_000).toFixed(1) + " MB",
     };
   }
 
-  // The website can ship before the first DMG release. Never mix formats or
-  // fall back to a ZIP when only one architecture's disk image was uploaded.
-  const dmg = release.assets.some(
-    (a) => a.name.startsWith("Elizabeats-macOS-") && a.name.endsWith(".dmg"),
-  );
-  const suffix = dmg ? ".dmg" : "-Portable.zip";
   const downloads: Downloads = {
-    macFormat: dmg ? "DMG" : "ZIP",
-    "mac-arm": file("macOS-AppleSilicon" + suffix),
-    "mac-intel": file("macOS-Intel" + suffix),
+    "mac-arm": file("macOS-AppleSilicon.dmg"),
+    "mac-intel": file("macOS-Intel.dmg"),
     windows: file("Windows-Portable.zip"),
     linux: file("Linux.AppImage"),
   };

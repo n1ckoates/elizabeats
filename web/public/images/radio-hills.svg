@@ -21,32 +21,22 @@
     <g id="puff">
       <path fill="url(#cloud)" d="M0 28Q2 15 20 16Q23 4 43 9C52 -10 87 -9 89 14Q110 10 113 23Q128 20 137 28Z"/>
     </g>
+    <path id="ray" d="M0 0L-57 -750H57Z"/>
     <path id="tree" d="M0 0L-5 12H-3L-8 20H-4L-10 30H-1V34H1V30H10L4 20H8L3 12H5Z"/>
   </defs>
   <rect width="900" height="154" fill="url(#sky)"/>
-  <g opacity=".11" fill="white">
-    <path transform="translate(670 141) rotate(0)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(16.36)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(32.72)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(49.08)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(65.44)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(81.8)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(98.16)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(114.52)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(130.88)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(147.24)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(163.6)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(179.95999999999998)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(196.32)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(212.68)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(229.04)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(245.39999999999998)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(261.76)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(278.12)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(294.48)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(310.84)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(327.2)" d="M0 0L-38 -500H38Z"/>
-    <path transform="translate(670 141) rotate(343.56)" d="M0 0L-38 -500H38Z"/>
+  <g transform="translate(670 141)" opacity=".11" fill="white">
+    <use href="#ray" transform="rotate(-81.82)"/>
+    <use href="#ray" transform="rotate(-65.45)"/>
+    <use href="#ray" transform="rotate(-49.09)"/>
+    <use href="#ray" transform="rotate(-32.73)"/>
+    <use href="#ray" transform="rotate(-16.36)"/>
+    <use href="#ray" transform="rotate(0)"/>
+    <use href="#ray" transform="rotate(16.36)"/>
+    <use href="#ray" transform="rotate(32.73)"/>
+    <use href="#ray" transform="rotate(49.09)"/>
+    <use href="#ray" transform="rotate(65.45)"/>
+    <use href="#ray" transform="rotate(81.82)"/>
   </g>
   <g opacity=".8">
     <use href="#puff" transform="translate(515 56) scale(.77)"/>
@@ -85,5 +75,4 @@
     <use href="#tree" transform="translate(897 90.44) scale(0.83)"/>
   </g>
   <path d="M0 127Q177 113 326 142T663 129Q808 93 900 125V156H0Z" fill="url(#grass)"/>
-  <path fill="none" d="M510 153Q725 100 900 124" stroke="#fcffcb" opacity=".6" stroke-width="2"/>
 </svg>

@@ -15,11 +15,8 @@ export const platforms = [
 ] as const;
 
 export type Platform = (typeof platforms)[number];
-export type MacFormat = "DMG" | "ZIP";
-type Download = { url: string; size: string };
-export type Downloads = Record<Platform["id"], Download> & {
-  macFormat: MacFormat;
-};
+type Download = { url: string; size?: string };
+export type Downloads = Record<Platform["id"], Download>;
 
 export function primaryDownload(platform: Platform, downloads: Downloads) {
   if (platform.id === "windows") {
@@ -27,10 +24,8 @@ export function primaryDownload(platform: Platform, downloads: Downloads) {
   }
   const { url, size } = downloads[platform.id];
   const format =
-    platform.id === "linux"
-      ? "AppImage"
-      : platform.variant + " " + downloads.macFormat;
-  return { url, detail: format + " · " + size };
+    platform.id === "linux" ? "AppImage" : platform.variant + " DMG";
+  return { url, detail: size ? format + " · " + size : format };
 }
 
 type Browser = Pick<Navigator, "userAgent" | "maxTouchPoints"> & {

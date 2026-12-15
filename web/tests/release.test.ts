@@ -53,16 +53,11 @@ function fixture(macFiles: string[]) {
   };
 }
 const diskImages = ["macOS-AppleSilicon.dmg", "macOS-Intel.dmg"];
-const legacyZips = [
-  "macOS-AppleSilicon-Portable.zip",
-  "macOS-Intel-Portable.zip",
-];
 
-test("use the published date and prefer disk images for both Macs", () => {
-  const parsed = parseRelease(fixture([...diskImages, ...legacyZips]));
+test("use the published date and disk images for both Macs", () => {
+  const parsed = parseRelease(fixture(diskImages));
   assert.equal(parsed.version, "1.0.5");
   assert.equal(parsed.date, "November 1, 2026");
-  assert.equal(parsed.downloads.macFormat, "DMG");
   assert.deepEqual(parsed.downloads["mac-arm"], {
     size: "14.5 MB",
     url: "https://example.org/v1.0.5/macOS-AppleSilicon.dmg",
@@ -70,17 +65,21 @@ test("use the published date and prefer disk images for both Macs", () => {
   assert.match(parsed.downloads["mac-intel"].url, /Intel\.dmg$/);
 });
 
-test("support releases before DMGs without hiding a partial upload", () => {
-  const { downloads } = parseRelease(fixture(legacyZips));
-  assert.equal(downloads.macFormat, "ZIP");
-  assert.match(downloads["mac-intel"].url, /Intel-Portable\.zip$/);
-  assert.throws(
-    () => parseRelease(fixture([diskImages[0], ...legacyZips])),
-    /macOS-Intel.dmg/,
-  );
-  const incomplete = fixture(diskImages);
-  incomplete.assets.pop();
-  assert.throws(() => parseRelease(incomplete), /Missing download/);
+test("production requires every download, including both DMGs", () => {
+  for (const asset of fixture(diskImages).assets) {
+    const incomplete = fixture(diskImages);
+    incomplete.assets = incomplete.assets.filter((a) => a.name !== asset.name);
+    assert.throws(() => parseRelease(incomplete), /Missing download/);
+  }
+});
+
+test("previews link to upcoming DMGs without inventing file sizes", () => {
+  const { downloads } = parseRelease(fixture([]), { preview: true });
+  assert.deepEqual(primaryDownload(platforms[0], downloads), {
+    url: "https://github.com/n1ckoates/elizabeats/releases/latest/download/Elizabeats-macOS-AppleSilicon.dmg",
+    detail: "Apple Silicon DMG",
+  });
+  assert.match(downloads["mac-intel"].url, /Intel\.dmg$/);
 });
 
 test("Windows defaults to the Store, with a portable ZIP as the alternative", () => {

@@ -11,7 +11,9 @@ try {
     },
   );
   if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
-  const release = parseRelease(await response.json());
+  const release = parseRelease(await response.json(), {
+    preview: process.env.VERCEL_ENV !== "production",
+  });
   mkdirSync(".generated", { recursive: true });
   writeFileSync(file, JSON.stringify(release, null, 2));
   console.log(`Using Elizabeats ${release.version} from ${release.date}`);

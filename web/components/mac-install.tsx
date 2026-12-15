@@ -2,13 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import type { MacFormat } from "../lib/downloads";
 import styles from "./mac-install.module.css";
 
-function FinderIllustration({ disk }: { disk: boolean }) {
+function FinderIllustration() {
   return (
     <div className={styles.finder} aria-hidden="true">
-      <div className={styles.titlebar}>{disk ? "Elizabeats" : "Finder"}</div>
+      <div className={styles.titlebar}>Elizabeats</div>
       <div className={styles.icons}>
         <div>
           <Image src="/icon.png" alt="" width={56} height={56} />
@@ -23,20 +22,17 @@ function FinderIllustration({ disk }: { disk: boolean }) {
   );
 }
 
-export function MacInstallSteps({ format }: { format: MacFormat }) {
-  const disk = format === "DMG";
+export function MacInstallSteps() {
   return (
     <ol className={styles.steps}>
       <li>
-        <strong>{disk ? "Open the disk image" : "Unzip the app"}</strong>
-        Double-click the Elizabeats {disk ? ".dmg" : ".zip"} file in Downloads.
+        <strong>Open the disk image</strong>
+        Double-click the Elizabeats .dmg file in Downloads.
       </li>
       <li>
         <strong>Drag Elizabeats to Applications</strong>
-        {disk
-          ? "When the copy finishes, eject the Elizabeats disk image."
-          : "In Finder, drag the extracted app into your Applications folder."}
-        <FinderIllustration disk={disk} />
+        When the copy finishes, eject the Elizabeats disk image.
+        <FinderIllustration />
       </li>
       <li>
         <strong>Open Elizabeats</strong>
@@ -63,11 +59,9 @@ export function MacInstallSteps({ format }: { format: MacFormat }) {
 
 export function MacInstallDialog({
   url,
-  format,
   onClose,
 }: {
   url: string;
-  format: MacFormat;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -102,7 +96,7 @@ export function MacInstallDialog({
             ×
           </button>
         </header>
-        <MacInstallSteps format={format} />
+        <MacInstallSteps />
         <footer>
           <a
             href="https://support.apple.com/en-us/102445"

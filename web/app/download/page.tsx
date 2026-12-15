@@ -25,7 +25,7 @@ export default function DownloadPage() {
         Check <b>About This Mac</b> in the Apple menu. Choose Apple Silicon for
         an Apple chip or Intel for an Intel processor.
       </p>
-      <MacInstallSteps format={release.downloads.macFormat} />
+      <MacInstallSteps />
       <h2>Windows</h2>
       <p>
         We recommend the Microsoft Store. Microsoft signs the app and handles

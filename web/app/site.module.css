@@ -21,7 +21,7 @@
   color: white;
 }
 .masthead:focus-visible,
-.nav a:focus-visible {
+.nav > a:focus-visible {
   outline-offset: -3px;
 }
 .masthead img {
@@ -61,10 +61,10 @@
   text-shadow: 0 -1px #0b447e;
 }
 .nav,
-.nav a {
+.nav > a {
   background: linear-gradient(#3384c7, #1669a9 49%, #075699 50%, #06487c);
 }
-.nav a {
+.nav > a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,16 +76,22 @@
   color: white;
   text-decoration: none;
 }
-.nav a:last-child {
+.nav > a:last-child {
   margin-left: auto;
   border: 0;
   font-size: 14px;
   font-weight: 400;
 }
-.nav a[aria-current],
-.nav a:hover {
-  background: #ffffff24;
+.nav > a[aria-current] {
+  background: linear-gradient(#175993, #0c477e);
   box-shadow: 0 1px 7px #063a7466 inset;
+}
+.nav > a:hover,
+.nav > a:focus-visible {
+  color: white;
+  background: linear-gradient(#2177b9, #1264a3 49%, #07518d 50%, #063c6d);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .footer {
   display: flex;
@@ -379,7 +385,7 @@
     gap: 16px;
     padding: 18px;
   }
-  .nav a {
+  .nav > a {
     flex: 1 0 auto;
     padding: 0 10px;
   }
@@ -404,15 +410,11 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-  .nav a,
-  .nav a:last-child {
+  .nav > a,
+  .nav > a:last-child {
     margin: 0;
     min-height: 40px;
     font-size: 14px;
-  }
-  .nav a[aria-current],
-  .nav a:hover {
-    background: linear-gradient(#459ddd, #1c70b4);
   }
   .masthead {
     height: 120px;
@@ -485,8 +487,8 @@
   .footer {
     padding: 12px 15px;
   }
-  .nav a,
-  .nav a:last-child {
+  .nav > a,
+  .nav > a:last-child {
     padding: 0 3px;
     font-size: 13px;
   }

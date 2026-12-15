@@ -23,7 +23,7 @@ function usePlatform() {
 
 // Keep native download links functional without JS and on modified clicks.
 // Only a normal click on a Mac file opens the guide, with that same file for retry.
-function useMacGuide(downloads: Downloads) {
+function useMacGuide() {
   const [url, setUrl] = useState<string>();
   function showGuide(event: MouseEvent<HTMLAnchorElement>) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
@@ -33,11 +33,7 @@ function useMacGuide(downloads: Downloads) {
   return {
     showGuide,
     dialog: url && (
-      <MacInstallDialog
-        url={url}
-        format={downloads.macFormat}
-        onClose={() => setUrl(undefined)}
-      />
+      <MacInstallDialog url={url} onClose={() => setUrl(undefined)} />
     ),
   };
 }
@@ -52,7 +48,7 @@ export function QuickDownload({
   const current = usePlatform();
   const primary = current && primaryDownload(current, downloads);
   const DownloadLink = primary ? "a" : Link;
-  const { showGuide, dialog } = useMacGuide(downloads);
+  const { showGuide, dialog } = useMacGuide();
   return (
     <>
       <div className={styles.quick}>
@@ -106,7 +102,7 @@ export function QuickDownload({
 
 export function InstallerList({ downloads }: { downloads: Downloads }) {
   const current = usePlatform();
-  const { showGuide, dialog } = useMacGuide(downloads);
+  const { showGuide, dialog } = useMacGuide();
   return (
     <>
       <div className={styles.installers}>
@@ -118,9 +114,7 @@ export function InstallerList({ downloads }: { downloads: Downloads }) {
               ? "AppImage"
               : id === "windows"
                 ? "Portable ZIP"
-                : downloads.macFormat === "DMG"
-                  ? "Disk image (.dmg)"
-                  : "Mac app (.zip)";
+                : "Disk image (.dmg)";
           return (
             <section key={id} data-current={platform === current || undefined}>
               <h2>
@@ -136,7 +130,7 @@ export function InstallerList({ downloads }: { downloads: Downloads }) {
                   href={file.url}
                   onClick={name === "Mac" ? showGuide : undefined}
                 >
-                  {label} <span>{file.size}</span>
+                  {label} {file.size && <span>{file.size}</span>}
                 </a>
               </div>
             </section>
