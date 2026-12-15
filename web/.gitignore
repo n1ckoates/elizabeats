@@ -1,6 +1,8 @@
 node_modules/
-.blume/
-dist/
-.env.local
-.blume-verify/
+.next/
+out/
+.env*
 .vercel/
+next-env.d.ts
+*.tsbuildinfo
+.generated/

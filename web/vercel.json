@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "ELIZABEATS_INSTALL_CARGO=false pnpm --filter elizabeats-web install --frozen-lockfile"
+  "framework": "nextjs",
+  "installCommand": "ELIZABEATS_INSTALL_CARGO=false pnpm --filter elizabeats-web install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "ignoreCommand": "bash scripts/ignore-build.sh"
 }
