@@ -18,14 +18,18 @@ pub fn format_duration(seconds: Option<f64>) -> String {
     }
 }
 
-/// `512 KiB` below 1 MiB, otherwise GiB with one decimal under 10 GiB.
+/// Whole KiB or MiB below 1 GiB, then GiB with one decimal under 10 GiB.
 pub fn format_bytes(bytes: u64) -> String {
     #[allow(clippy::cast_precision_loss)]
-    let bytes = bytes as f64;
-    if bytes < 1024.0 * 1024.0 {
-        return format!("{:.0} KiB", bytes / 1024.0);
+    let kibibytes = bytes as f64 / 1024.0;
+    if kibibytes < 1024.0 {
+        return format!("{kibibytes:.0} KiB");
     }
-    let gibibytes = bytes / (1024.0 * 1024.0 * 1024.0);
+    let mebibytes = kibibytes / 1024.0;
+    if mebibytes < 1024.0 {
+        return format!("{mebibytes:.0} MiB");
+    }
+    let gibibytes = mebibytes / 1024.0;
     if gibibytes >= 10.0 {
         format!("{gibibytes:.0} GiB")
     } else {
@@ -52,9 +56,11 @@ mod tests {
     fn bytes() {
         assert_eq!(format_bytes(0), "0 KiB");
         assert_eq!(format_bytes(512 * 1024), "512 KiB");
+        assert_eq!(format_bytes(1024 * 1024), "1 MiB");
+        assert_eq!(format_bytes(25 * 1024 * 1024), "25 MiB");
+        assert_eq!(format_bytes(200 * 1024 * 1024), "200 MiB");
         assert_eq!(format_bytes(1024 * 1024 * 1024), "1 GiB");
         assert_eq!(format_bytes(1536 * 1024 * 1024), "1.5 GiB");
         assert_eq!(format_bytes(12 * 1024 * 1024 * 1024), "12 GiB");
-        assert_eq!(format_bytes(200 * 1024 * 1024), "0.2 GiB");
     }
 }
