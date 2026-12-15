@@ -2,6 +2,14 @@
 
 All notable changes to Elizabeats. Entries come from the files in `.changeset/` (see `knope.toml`).
 
+## 1.0.4
+
+### Fixes
+
+#### Small download caches no longer appear empty
+
+Settings → Storage now shows cache sizes from 1 MiB up to 1 GiB in MiB. For example, a 25 MiB cache used to show as 0 GiB.
+
 ## 1.0.3
 
 ### Fixes
