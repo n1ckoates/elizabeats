@@ -5,6 +5,7 @@ import {
   platforms,
   primaryDownload,
 } from "../lib/downloads.ts";
+import { softwareJsonLd } from "../lib/metadata.ts";
 import { parseRelease, summarize } from "../lib/release.ts";
 
 test("Knope headings take priority over duplicate commit bullets", () => {
@@ -63,6 +64,22 @@ test("use the published date and disk images for both Macs", () => {
     url: "https://example.org/v1.0.5/macOS-AppleSilicon.dmg",
   });
   assert.match(parsed.downloads["mac-intel"].url, /Intel\.dmg$/);
+});
+
+test("software markup tracks the release and escapes embedded HTML", () => {
+  const release = parseRelease(fixture(diskImages));
+  release.version = "1.0.5</script>";
+  const json = softwareJsonLd(release);
+  assert.doesNotMatch(json, /</);
+  const [site, app] = JSON.parse(json)["@graph"];
+  assert.equal(site.about["@id"], app["@id"]);
+  assert.equal(app.softwareVersion, release.version);
+  assert.equal(app.datePublished, release.published);
+  assert.equal(app.releaseNotes, release.url);
+  assert.deepEqual(
+    app.downloadUrl,
+    Object.values(release.downloads).map((file) => file.url),
+  );
 });
 
 test("production requires every download, including both DMGs", () => {

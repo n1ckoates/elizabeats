@@ -1,9 +1,7 @@
+import { pageMetadata } from "../../lib/metadata";
 import styles from "../site.module.css";
 
-export const metadata = {
-  title: "Privacy Policy",
-  description: "Elizabeats doesn't collect any personal information.",
-};
+export const metadata = pageMetadata("/privacy");
 
 export default function PrivacyPage() {
   return (

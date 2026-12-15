@@ -1,14 +1,11 @@
 import { InstallerList } from "../../components/installers";
 import { MacInstallSteps } from "../../components/mac-install";
 import { repository } from "../../lib/downloads";
+import { pageMetadata } from "../../lib/metadata";
 import { release } from "../../lib/site-release";
 import styles from "../site.module.css";
 
-export const metadata = {
-  title: "Download Elizabeats",
-  description:
-    "Get Elizabeats for Mac, Windows and Linux and learn how to open it for the first time.",
-};
+export const metadata = pageMetadata("/download");
 
 export default function DownloadPage() {
   return (

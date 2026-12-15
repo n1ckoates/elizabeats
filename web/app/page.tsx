@@ -1,24 +1,40 @@
 import { QuickDownload } from "../components/installers";
 import { Screenshots } from "../components/screenshots";
 import { repository } from "../lib/downloads";
+import { pageMetadata, softwareJsonLd } from "../lib/metadata";
 import { release } from "../lib/site-release";
 import styles from "./site.module.css";
+
+export const metadata = pageMetadata("/");
 
 export default function Home() {
   const { version, published, date, url, notes, downloads } = release;
   const releaseDate = <time dateTime={published}>{date}</time>;
   return (
     <div className={styles.home}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: softwareJsonLd(release) }}
+      />
       <article>
         <div className={styles.intro}>
           <h1>Welcome to Elizabeats!</h1>
           <p>
-            Elizabeats is a free, open source program for radio DJs. Search your
-            music folder and YouTube Music, then queue up tracks and talk breaks
-            in the order you want them to air.
+            Elizabeats is free, open source radio playout software for DJs.
+            Search your music folder and YouTube Music, then queue up tracks and
+            talk breaks in the order you want them to air.
           </p>
         </div>
         <Screenshots preview />
+        <section className={styles.features}>
+          <h2>Features</h2>
+          <ul>
+            <li>Time your talk breaks with the on-air clock.</li>
+            <li>Set the length of crossfades between tracks.</li>
+            <li>Restore your queue after a crash.</li>
+            <li>Check the play log to see what aired and when.</li>
+          </ul>
+        </section>
       </article>
       <aside>
         <section className={styles.download}>

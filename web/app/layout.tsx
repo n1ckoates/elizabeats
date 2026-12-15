@@ -4,18 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Navigation } from "../components/navigation";
 import { repository } from "../lib/downloads";
+import { siteUrl } from "../lib/metadata";
 import "./globals.css";
 import styles from "./site.module.css";
 
 const sourceSans = Source_Sans_3({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Elizabeats – Free radio playout software for DJs",
-    template: "%s – Elizabeats",
-  },
-  description:
-    "Free, open source radio playout software for Mac, Windows and Linux. Queue tracks from your local library and YouTube Music, with breaks for the mic.",
+  metadataBase: new URL(siteUrl),
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
 };
 
