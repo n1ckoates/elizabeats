@@ -26,22 +26,21 @@ jobs:
           - name: macOS Apple Silicon
             slug: macos-arm64
             os: macos-latest
-            installer: target/dist/*.dmg
+            download: target/dist/*.dmg
           - name: macOS Intel
             slug: macos-x64
             os: macos-latest
             target: x86_64-apple-darwin
-            installer: target/dist/*.dmg
+            download: target/dist/*.dmg
           - name: Windows
             slug: windows
             os: windows-latest
-            installer: target/dist/*-Setup.exe
-            portable: target/dist/*-Portable.zip
+            download: target/dist/*-Portable.zip
           # The oldest supported Ubuntu, so the AppImage also runs on newer ones.
           - name: Linux
             slug: linux
             os: ubuntu-22.04
-            installer: target/dist/*.AppImage
+            download: target/dist/*.AppImage
     runs-on: ${{ matrix.os }}
     env:
       TARGET: ${{ matrix.target }}
@@ -95,13 +94,7 @@ jobs:
       - if: ${{ !inputs.stable }}
         uses: actions/upload-artifact@v7
         with:
-          path: ${{ matrix.installer }}
-          archive: false
-          if-no-files-found: error
-      - if: ${{ !inputs.stable && matrix.portable }}
-        uses: actions/upload-artifact@v7
-        with:
-          path: ${{ matrix.portable }}
+          path: ${{ matrix.download }}
           archive: false
           if-no-files-found: error
       # Stable too: the one to submit to the Microsoft Store.
