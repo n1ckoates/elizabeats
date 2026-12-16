@@ -1,23 +1,25 @@
+import { Suspense } from "react";
 import { QuickDownload } from "../components/installers";
+import {
+  ReleaseInfo,
+  ReleaseNotes,
+  sizeLabels,
+  SoftwareMetadata,
+} from "../components/release";
 import { ScreenshotPreview } from "../components/screenshots";
-import { repository } from "../lib/downloads";
-import { pageMetadata, softwareJsonLd } from "../lib/metadata";
+import { latestRelease, repository } from "../lib/downloads";
+import { pageMetadata } from "../lib/metadata";
 import { screenshots } from "../lib/screenshots";
-import { getLatestRelease } from "../lib/site-release";
 import styles from "./site.module.css";
 
 export const metadata = pageMetadata("/");
 
-export default async function Home() {
-  const release = await getLatestRelease();
-  const { version, published, date, url, notes, downloads } = release;
-  const releaseDate = <time dateTime={published}>{date}</time>;
+export default function Home() {
   return (
     <div className={styles.home}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: softwareJsonLd(release) }}
-      />
+      <Suspense fallback={null}>
+        <SoftwareMetadata />
+      </Suspense>
       <article>
         <div className={styles.intro}>
           <h1>Welcome to Elizabeats!</h1>
@@ -41,27 +43,22 @@ export default async function Home() {
       <aside>
         <section className={styles.download}>
           <h2>Download Elizabeats</h2>
-          <QuickDownload downloads={downloads}>
+          <QuickDownload sizes={sizeLabels}>
             <div className={styles.version}>
-              Release <b>{version}</b> · {releaseDate}
+              <Suspense fallback="Latest release">
+                <ReleaseInfo />
+              </Suspense>
             </div>
           </QuickDownload>
         </section>
         <section className={styles.news}>
           <h2>What’s new</h2>
           <div>
-            {releaseDate}
-            <a href={url}>Elizabeats {version} released</a>
-            {notes.titles.length === 1 && <strong>{notes.titles[0]}</strong>}
-            {notes.titles.length > 1 && (
-              <ul>
-                {notes.titles.map((title, i) => (
-                  <li key={i}>{title}</li>
-                ))}
-              </ul>
-            )}
-            {notes.description && <p>{notes.description}</p>}
-            {notes.more && <a href={url}>All changes »</a>}
+            <Suspense
+              fallback={<a href={latestRelease}>Latest release notes »</a>}
+            >
+              <ReleaseNotes />
+            </Suspense>
             <a href={repository + "/releases"}>Older releases »</a>
           </div>
         </section>

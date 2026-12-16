@@ -5,10 +5,14 @@ in the [development guide](../README.md#development), then run `pnpm dev`
 in this directory. Run `pnpm test`, `pnpm typecheck` and
 `pnpm build` to check the site and prerender the pages for production.
 
-The homepage and download page share a cached GitHub release. Next.js
-prerenders the version, publication date (Pacific time), notes, downloads
-and structured data. Local, preview and production builds all use the
-latest published release and require all four downloads and their sizes.
+Direct downloads use GitHub's `releases/latest/download/` URLs. Keep the
+filenames in `lib/downloads.ts` in sync with `../scripts/package.sh`.
+
+Small Server Components read the same cached GitHub release for the version,
+publication date (Pacific time), notes, file sizes and structured data.
+Next.js can prerender these details. Suspense keeps the links available while
+details load. If the GitHub API fails, the site links to the release on GitHub
+and retries on access after a minute.
 
 Mac downloads are disk images for Apple Silicon and Intel. The Windows button
 opens the Microsoft Store, with a portable ZIP on the downloads page.

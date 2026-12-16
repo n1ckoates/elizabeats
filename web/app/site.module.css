@@ -271,6 +271,9 @@
   letter-spacing: 0;
   text-align: left;
 }
+.green small span::before {
+  content: " · ";
+}
 .version {
   margin: 10px 0;
   color: #536270;

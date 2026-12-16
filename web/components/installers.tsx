@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
 import {
   detectPlatform,
+  downloadUrl,
   microsoftStore,
   platforms,
   primaryDownload,
-  type Downloads,
   type Platform,
 } from "../lib/downloads";
 import { MacInstallDialog } from "./mac-install";
@@ -38,15 +38,17 @@ function useMacGuide() {
   };
 }
 
+type SizeLabels = Partial<Record<Platform["id"], React.ReactNode>>;
+
 export function QuickDownload({
-  downloads,
+  sizes,
   children,
 }: {
-  downloads: Downloads;
+  sizes: SizeLabels;
   children: React.ReactNode;
 }) {
   const current = usePlatform();
-  const primary = current && primaryDownload(current, downloads);
+  const primary = current && primaryDownload(current);
   const DownloadLink = primary ? "a" : Link;
   const { showGuide, dialog } = useMacGuide();
   return (
@@ -76,7 +78,10 @@ export function QuickDownload({
               : current
                 ? "Download for " + current.name
                 : "Get Elizabeats"}
-            <small>{primary?.detail ?? "Mac · Windows · Linux"}</small>
+            <small>
+              {primary?.detail ?? "Mac · Windows · Linux"}
+              {current && current.id !== "windows" && sizes[current.id]}
+            </small>
           </span>
         </DownloadLink>
         {children}
@@ -86,7 +91,7 @@ export function QuickDownload({
             .map((p) => (
               <a
                 key={p.id}
-                href={primaryDownload(p, downloads).url}
+                href={primaryDownload(p).url}
                 onClick={p.name === "Mac" ? showGuide : undefined}
               >
                 {p.label}
@@ -100,7 +105,7 @@ export function QuickDownload({
   );
 }
 
-export function InstallerList({ downloads }: { downloads: Downloads }) {
+export function InstallerList({ sizes }: { sizes: SizeLabels }) {
   const current = usePlatform();
   const { showGuide, dialog } = useMacGuide();
   return (
@@ -108,7 +113,6 @@ export function InstallerList({ downloads }: { downloads: Downloads }) {
       <div className={styles.installers}>
         {platforms.map((platform) => {
           const { id, name, variant } = platform;
-          const file = downloads[id];
           const label =
             id === "linux"
               ? "AppImage"
@@ -127,10 +131,10 @@ export function InstallerList({ downloads }: { downloads: Downloads }) {
                   <a href={microsoftStore}>Get it from the Microsoft Store »</a>
                 )}
                 <a
-                  href={file.url}
+                  href={downloadUrl(platform)}
                   onClick={name === "Mac" ? showGuide : undefined}
                 >
-                  {label} <span>{file.size}</span>
+                  {label} {sizes[id]}
                 </a>
               </div>
             </section>

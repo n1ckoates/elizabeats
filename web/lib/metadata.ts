@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { microsoftStore, repository } from "./downloads.ts";
+import {
+  downloadUrl,
+  microsoftStore,
+  platforms,
+  repository,
+} from "./downloads.ts";
 import type { Release } from "./release.ts";
 import { screenshots, screenshotUrl } from "./screenshots.ts";
 
@@ -53,7 +58,7 @@ export function pageMetadata(path: keyof typeof pages): Metadata {
   };
 }
 
-export function softwareJsonLd(release: Release) {
+export function softwareJsonLd(release: Release | null) {
   const appId = siteUrl + "/#app";
   const data = {
     "@context": "https://schema.org",
@@ -78,9 +83,9 @@ export function softwareJsonLd(release: Release) {
         applicationCategory: "MultimediaApplication",
         applicationSubCategory: "Radio playout",
         operatingSystem: ["macOS", "Windows", "Linux"],
-        softwareVersion: release.version,
-        datePublished: release.published,
-        releaseNotes: release.url,
+        softwareVersion: release?.version,
+        datePublished: release?.published,
+        releaseNotes: release?.url,
         license: repository + "/blob/HEAD/LICENSE",
         isAccessibleForFree: true,
         offers: {
@@ -89,7 +94,7 @@ export function softwareJsonLd(release: Release) {
           priceCurrency: "USD",
           url: siteUrl + "/download",
         },
-        downloadUrl: Object.values(release.downloads).map((file) => file.url),
+        downloadUrl: platforms.map(downloadUrl),
         installUrl: microsoftStore,
         image: siteUrl + "/icon.png",
         screenshot: screenshots.flatMap(({ id }) => [

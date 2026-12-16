@@ -1,23 +1,23 @@
+import { Suspense } from "react";
 import { InstallerList } from "../../components/installers";
 import { MacInstallSteps } from "../../components/mac-install";
-import { repository } from "../../lib/downloads";
+import { ReleaseInfo, sizeLabels } from "../../components/release";
+import { latestRelease, repository } from "../../lib/downloads";
 import { pageMetadata } from "../../lib/metadata";
-import { getLatestRelease } from "../../lib/site-release";
 import styles from "../site.module.css";
 
 export const metadata = pageMetadata("/download");
 
-export default async function DownloadPage() {
-  const release = await getLatestRelease();
+export default function DownloadPage() {
   return (
     <div className={styles.detail}>
       <h1>Download Elizabeats</h1>
       <p>
-        GitHub release <b>{release.version}</b> ·{" "}
-        <time dateTime={release.published}>{release.date}</time> ·{" "}
-        <a href={release.url}>Release notes</a>
+        <Suspense fallback={<a href={latestRelease}>Latest release</a>}>
+          <ReleaseInfo showNotes />
+        </Suspense>
       </p>
-      <InstallerList downloads={release.downloads} />
+      <InstallerList sizes={sizeLabels} />
       <h2 id="mac">Installing Elizabeats on Mac</h2>
       <p>
         Check <b>About This Mac</b> in the Apple menu. Choose Apple Silicon for

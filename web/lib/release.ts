@@ -1,14 +1,13 @@
 import { toString } from "mdast-util-to-string";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import type { Downloads } from "./downloads.ts";
 
 export interface GitHubRelease {
   tag_name: string;
   published_at: string;
   html_url: string;
   body: string | null;
-  assets: { name: string; browser_download_url: string; size: number }[];
+  assets: { name: string; size: number }[];
 }
 
 // Knope uses h2 for categories and h3 for changesets in GitHub release notes.
@@ -35,24 +34,6 @@ export function summarize(markdown: string) {
 }
 
 export function parseRelease(release: GitHubRelease) {
-  function file(name: string) {
-    const filename = "Elizabeats-" + name;
-    const asset = release.assets.find((a) => a.name === filename);
-    if (!asset) {
-      throw new Error(`Missing download in ${release.tag_name}: ${name}`);
-    }
-    return {
-      url: asset.browser_download_url,
-      size: (asset.size / 1_000_000).toFixed(1) + " MB",
-    };
-  }
-
-  const downloads: Downloads = {
-    "mac-arm": file("macOS-AppleSilicon.dmg"),
-    "mac-intel": file("macOS-Intel.dmg"),
-    windows: file("Windows-Portable.zip"),
-    linux: file("Linux.AppImage"),
-  };
   return {
     version: release.tag_name.replace(/^v/, ""),
     published: release.published_at,
@@ -62,7 +43,12 @@ export function parseRelease(release: GitHubRelease) {
     }),
     url: release.html_url,
     notes: summarize(release.body ?? ""),
-    downloads,
+    sizes: Object.fromEntries(
+      release.assets.map(({ name, size }) => [
+        name,
+        (size / 1_000_000).toFixed(1) + " MB",
+      ]),
+    ),
   };
 }
 

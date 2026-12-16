@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   detectPlatform,
+  downloadUrl,
   platforms,
   primaryDownload,
 } from "../lib/downloads.ts";
@@ -51,25 +52,32 @@ function fixture() {
       "Linux.AppImage",
     ].map((file) => ({
       name: "Elizabeats-" + file,
-      browser_download_url: "https://example.org/v1.0.5/" + file,
       size: 14500000,
     })),
   };
 }
 
-test("use the published date and disk images for both Macs", () => {
+test("read the release date and match file sizes by asset name", () => {
   const parsed = parseRelease(fixture());
   assert.equal(parsed.version, "1.0.5");
   assert.equal(parsed.date, "November 1, 2026");
-  assert.deepEqual(parsed.downloads["mac-arm"], {
-    size: "14.5 MB",
-    url: "https://example.org/v1.0.5/macOS-AppleSilicon.dmg",
-  });
-  assert.match(parsed.downloads["mac-intel"].url, /Intel\.dmg$/);
-  assert.equal(
-    primaryDownload(platforms[0], parsed.downloads).detail,
-    "Apple Silicon DMG · 14.5 MB",
-  );
+  for (const platform of platforms) {
+    assert.equal(parsed.sizes[platform.filename], "14.5 MB");
+  }
+});
+
+test("direct downloads always target the latest release", () => {
+  const base = "https://github.com/n1ckoates/elizabeats/releases/latest/download/";
+  assert.deepEqual(platforms.map(downloadUrl), [
+    base + "Elizabeats-macOS-AppleSilicon.dmg",
+    base + "Elizabeats-macOS-Intel.dmg",
+    base + "Elizabeats-Windows-Portable.zip",
+    base + "Elizabeats-Linux.AppImage",
+  ]);
+  for (const platform of platforms) {
+    if (platform.id !== "windows")
+      assert.equal(primaryDownload(platform).url, downloadUrl(platform));
+  }
 });
 
 test("software markup tracks the release and escapes embedded HTML", () => {
@@ -82,28 +90,24 @@ test("software markup tracks the release and escapes embedded HTML", () => {
   assert.equal(app.softwareVersion, release.version);
   assert.equal(app.datePublished, release.published);
   assert.equal(app.releaseNotes, release.url);
-  assert.deepEqual(
-    app.downloadUrl,
-    Object.values(release.downloads).map((file) => file.url),
-  );
+  assert.deepEqual(app.downloadUrl, platforms.map(downloadUrl));
 });
 
-test("require every download, including both DMGs", () => {
-  for (const asset of fixture().assets) {
-    const incomplete = fixture();
-    incomplete.assets = incomplete.assets.filter((a) => a.name !== asset.name);
-    assert.throws(() => parseRelease(incomplete), /Missing download/);
-  }
+test("missing release data leaves download links intact", () => {
+  const release = parseRelease({ ...fixture(), assets: [] });
+  assert.deepEqual(release.sizes, {});
+  const [, app] = JSON.parse(softwareJsonLd(null))["@graph"];
+  assert.equal(app.softwareVersion, undefined);
+  assert.deepEqual(app.downloadUrl, platforms.map(downloadUrl));
 });
 
 test("Windows defaults to the Store, with a portable ZIP as the alternative", () => {
-  const { downloads } = parseRelease(fixture());
   const windows = platforms.find((p) => p.id === "windows")!;
   assert.equal(
-    primaryDownload(windows, downloads).url,
+    primaryDownload(windows).url,
     "https://apps.microsoft.com/detail/9n2zwrw8h344",
   );
-  assert.match(downloads.windows.url, /Windows-Portable\.zip$/);
+  assert.match(downloadUrl(windows), /Windows-Portable\.zip$/);
 });
 
 test("suggest desktop downloads, leaving the chooser on phones and tablets", async () => {
