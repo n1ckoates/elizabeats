@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "mdast-util-to-string": "^4.0.0",
     "next": "16.5.1",
     "react": "19.3.1",

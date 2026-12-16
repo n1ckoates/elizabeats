@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { Navigation } from "../components/navigation";
 import { repository } from "../lib/downloads";
 import { siteUrl } from "../lib/metadata";
@@ -54,6 +55,7 @@ export default function RootLayout({
             </span>
           </footer>
         </div>
+        <Analytics />
       </body>
     </html>
   );
