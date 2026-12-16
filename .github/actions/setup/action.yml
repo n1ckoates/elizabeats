@@ -35,7 +35,6 @@ runs:
         runtime: node@26
         install: false
         cache: true
-        cache-dependency-path: pnpm-lock.yaml
 
     - name: Install Rust
       shell: bash

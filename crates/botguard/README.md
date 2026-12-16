@@ -51,11 +51,11 @@ in `main` (before any UI) and exit with the returned code when it is `Some`.
 
 ## JavaScript
 
-At compile time, `build.rs` installs the `elizabeats-botguard-js` workspace
-package's dependencies on the first build and when the root `pnpm-lock.yaml`
-changes. It skips the website and Rust dependencies. Node runs `js/build.mjs`
-to write the bundles into Cargo's output folder, where `src/helper.rs` embeds
-them. Building requires **Node.js and pnpm 12**.
+When the JavaScript inputs or workspace files change, Cargo reruns `build.rs`.
+It finds the nearest pnpm workspace and asks pnpm to install any missing
+dependencies for `elizabeats-botguard-js`, skipping the website and Rust.
+Node runs `js/build.mjs` to write the bundles into Cargo's output folder,
+where `src/helper.rs` embeds them. Building requires **Node.js and pnpm 12**.
 All three scripts are injected into the helper page at document start:
 
 - `bgutils.browser.js` (built): bgutils-js, from `js/src/bgutils-browser-entry.js`.

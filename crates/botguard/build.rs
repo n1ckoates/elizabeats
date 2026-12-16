@@ -7,24 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 fn main() {
-    let manifest_dir = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap_or_default());
-    let out_dir = PathBuf::from(std::env::var_os("OUT_DIR").unwrap_or_default());
-    let js = manifest_dir.join("js");
-
-    for path in [
-        "js/src",
-        "js/build.mjs",
-        "js/package.json",
-        "../../package.json",
-        "../../pnpm-lock.yaml",
-        "../../pnpm-workspace.yaml",
-    ] {
-        println!("cargo::rerun-if-changed={path}");
-    }
-
-    let bundled = install_if_needed(&js, &manifest_dir.join("../../pnpm-lock.yaml"))
-        .and_then(|()| run("node", &["build.mjs", &out_dir.to_string_lossy()], &js));
-    if let Err(message) = bundled {
+    if let Err(message) = bundle() {
         // One `cargo::error` per line: Cargo doesn't show a build script's
         // own output when it reports errors this way.
         for line in message.lines() {
@@ -33,15 +16,22 @@ fn main() {
     }
 }
 
-/// Runs `pnpm install` unless `js/node_modules` matches the current lockfile.
-fn install_if_needed(js: &Path, lock_path: &Path) -> Result<(), String> {
-    let lockfile = std::fs::read(lock_path)
-        .map_err(|error| format!("could not read {}: {error}", lock_path.display()))?;
-    // A copy of the lockfile that was last installed.
-    let stamp = js.join("node_modules").join(".elizabeats-installed-lock");
-    if std::fs::read(&stamp).is_ok_and(|installed| installed == lockfile) {
-        return Ok(());
+fn bundle() -> Result<(), String> {
+    let manifest_dir = PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").unwrap_or_default());
+    let out_dir = PathBuf::from(std::env::var_os("OUT_DIR").unwrap_or_default());
+    let js = manifest_dir.join("js");
+    let workspace = manifest_dir
+        .ancestors()
+        .find(|dir| dir.join("pnpm-workspace.yaml").is_file())
+        .ok_or_else(|| format!("No pnpm workspace found above {}", manifest_dir.display()))?;
+
+    for path in ["js/src", "js/build.mjs", "js/package.json"] {
+        println!("cargo::rerun-if-changed={path}");
     }
+    for file in ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"] {
+        println!("cargo::rerun-if-changed={}", workspace.join(file).display());
+    }
+
     run(
         "pnpm",
         &[
@@ -50,10 +40,9 @@ fn install_if_needed(js: &Path, lock_path: &Path) -> Result<(), String> {
             "install",
             "--frozen-lockfile",
         ],
-        js,
+        &js,
     )?;
-    std::fs::write(&stamp, &lockfile)
-        .map_err(|error| format!("could not write {}: {error}", stamp.display()))
+    run("node", &["build.mjs", &out_dir.to_string_lossy()], &js)
 }
 
 /// Runs `name` in `dir`. On failure, the error includes the end of the
