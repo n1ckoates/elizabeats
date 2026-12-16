@@ -3,12 +3,13 @@ import { ScreenshotPreview } from "../components/screenshots";
 import { repository } from "../lib/downloads";
 import { pageMetadata, softwareJsonLd } from "../lib/metadata";
 import { screenshots } from "../lib/screenshots";
-import { release } from "../lib/site-release";
+import { getLatestRelease } from "../lib/site-release";
 import styles from "./site.module.css";
 
 export const metadata = pageMetadata("/");
 
-export default function Home() {
+export default async function Home() {
+  const release = await getLatestRelease();
   const { version, published, date, url, notes, downloads } = release;
   const releaseDate = <time dateTime={published}>{date}</time>;
   return (

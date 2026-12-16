@@ -105,23 +105,29 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-  # Rebuild only once GitHub has published the release and all its downloads.
-  deploy-website:
-    name: Refresh website
+  # Invalidate only after all release assets have been published.
+  revalidate-website:
+    name: Refresh website release data
     needs: release
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - name: Trigger Vercel production build
+      - name: Invalidate cached release
         env:
-          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
         run: |
-          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
-            echo "::warning::Set VERCEL_DEPLOY_HOOK to refresh the website after releases."
-            exit 0
+          if [ -z "$REVALIDATE_SECRET" ]; then
+            echo "::error::Set REVALIDATE_SECRET to refresh the website after releases."
+            exit 1
           fi
-          curl --fail --silent --show-error --retry 3 --max-time 30 \
-            --request POST --output /dev/null "$VERCEL_DEPLOY_HOOK"
+          status=$(curl --fail --silent --show-error --retry 3 --max-time 30 \
+            --request POST --header "Authorization: Bearer $REVALIDATE_SECRET" \
+            --output /dev/null --write-out '%{http_code}' \
+            https://elizabeats.nickoates.com/api/revalidate)
+          if [ "$status" != 204 ]; then
+            echo "::error::Expected HTTP 204 from the website, received $status."
+            exit 1
+          fi
 
   # Uses the built-in token, so GitHub won't run CI on the release PR. That's
   # fine: the release itself runs every check. Needs "Allow GitHub Actions to

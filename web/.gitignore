@@ -5,4 +5,3 @@ out/
 .vercel/
 next-env.d.ts
 *.tsbuildinfo
-.generated/

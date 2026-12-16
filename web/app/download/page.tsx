@@ -2,12 +2,13 @@ import { InstallerList } from "../../components/installers";
 import { MacInstallSteps } from "../../components/mac-install";
 import { repository } from "../../lib/downloads";
 import { pageMetadata } from "../../lib/metadata";
-import { release } from "../../lib/site-release";
+import { getLatestRelease } from "../../lib/site-release";
 import styles from "../site.module.css";
 
 export const metadata = pageMetadata("/download");
 
-export default function DownloadPage() {
+export default async function DownloadPage() {
+  const release = await getLatestRelease();
   return (
     <div className={styles.detail}>
       <h1>Download Elizabeats</h1>
