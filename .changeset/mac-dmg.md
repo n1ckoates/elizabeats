@@ -2,6 +2,6 @@
 default: patch
 ---
 
-# Install Elizabeats on Mac from a disk image
+# Elizabeats for Mac now comes as a DMG
 
-Open the DMG and drag Elizabeats into Applications.
+The new drag-and-drop disk image replaces the separate installer and ZIP downloads for both Apple Silicon and Intel Macs.
