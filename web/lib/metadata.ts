@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { microsoftStore, repository } from "./downloads.ts";
 import type { Release } from "./release.ts";
+import { screenshots, screenshotUrl } from "./screenshots.ts";
 
 export const siteUrl = "https://elizabeats.nickoates.com";
 
@@ -14,6 +15,11 @@ export const pages = {
     title: "Download Elizabeats for Mac, Windows and Linux",
     description:
       "Get the latest version of Elizabeats for Apple Silicon and Intel Macs, Windows or Linux, with installation instructions for each platform.",
+  },
+  "/screenshots": {
+    title: "Elizabeats Screenshots – Radio Playout in Light and Dark Mode",
+    description:
+      "Preview the Elizabeats on-air clock, music search, play log and crossfade settings in light and dark mode on Mac.",
   },
   "/privacy": {
     title: "Privacy Policy – Elizabeats",
@@ -86,10 +92,10 @@ export function softwareJsonLd(release: Release) {
         downloadUrl: Object.values(release.downloads).map((file) => file.url),
         installUrl: microsoftStore,
         image: siteUrl + "/icon.png",
-        screenshot: [
-          siteUrl + "/images/app-light.webp",
-          siteUrl + "/images/app-dark.webp",
-        ],
+        screenshot: screenshots.flatMap(({ id }) => [
+          siteUrl + screenshotUrl(id, "light"),
+          siteUrl + screenshotUrl(id, "dark"),
+        ]),
       },
     ],
   };

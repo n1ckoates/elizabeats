@@ -1,7 +1,8 @@
 import { QuickDownload } from "../components/installers";
-import { Screenshots } from "../components/screenshots";
+import { ScreenshotPreview } from "../components/screenshots";
 import { repository } from "../lib/downloads";
 import { pageMetadata, softwareJsonLd } from "../lib/metadata";
+import { screenshots } from "../lib/screenshots";
 import { release } from "../lib/site-release";
 import styles from "./site.module.css";
 
@@ -25,7 +26,7 @@ export default function Home() {
             talk breaks in the order you want them to air.
           </p>
         </div>
-        <Screenshots preview />
+        <ScreenshotPreview shot={screenshots[0]} eager />
         <section className={styles.features}>
           <h2>Features</h2>
           <ul>

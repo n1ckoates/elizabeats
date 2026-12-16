@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { repository } from "../lib/downloads";
-import { Screenshots } from "./screenshots";
 import styles from "../app/site.module.css";
 
 export function Navigation() {
@@ -19,7 +18,12 @@ export function Navigation() {
       >
         Download
       </Link>
-      <Screenshots />
+      <Link
+        href="/screenshots"
+        aria-current={path === "/screenshots" ? "page" : undefined}
+      >
+        Screenshots
+      </Link>
       <a href={repository + "/releases"}>Release notes</a>
       <a href={repository}>Source code</a>
       <a href={repository + "/issues"}>Report a bug »</a>

@@ -131,6 +131,14 @@
 .frame img {
   box-shadow: 0 1px 4px #32597733;
 }
+.gallery section {
+  margin: 24px 0;
+  border-top: 1px solid #c4d8eb;
+  padding-top: 20px;
+}
+.gallery p {
+  margin: 6px 0 14px;
+}
 .frame span {
   display: inline-block;
   margin-top: 5px;
@@ -191,6 +199,13 @@
 .viewer a {
   display: block;
   cursor: zoom-in;
+  text-align: center;
+  font-size: 14px;
+}
+.viewer a span {
+  display: inline-block;
+  margin-top: 6px;
+  text-decoration: underline;
 }
 .home aside section,
 .installers section {
@@ -319,6 +334,7 @@
   margin-top: 4px;
 }
 .privacy,
+.gallery,
 .detail {
   padding: 25px 35px 32px;
 }
@@ -402,11 +418,17 @@
     font-size: 60px;
   }
   .detail,
+  .gallery,
   .privacy {
     padding: 20px;
   }
 }
 @media (max-width: 740px) {
+  .viewer {
+    width: min(99vw, 150vh);
+    max-width: 99vw;
+    padding: 6px;
+  }
   .nav {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -495,6 +517,7 @@
     font-size: 13px;
   }
   .privacy,
+  .gallery,
   .detail,
   .home {
     padding: 18px 14px;
@@ -504,6 +527,10 @@
   }
   .quick {
     padding: 12px 8px;
+  }
+  .viewer button {
+    padding: 6px;
+    font-size: 13px;
   }
   .other a {
     padding: 0 7px;
