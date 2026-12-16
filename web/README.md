@@ -11,8 +11,9 @@ filenames in `lib/downloads.ts` in sync with `../scripts/package.sh`.
 Small Server Components read the same cached GitHub release for the version,
 publication date (Pacific time), notes, file sizes and structured data.
 Next.js can prerender these details. Suspense keeps the links available while
-details load. If the GitHub API fails, the site links to the release on GitHub
-and retries on access after a minute.
+details load. If GitHub fails during revalidation, Next.js keeps serving the
+last successful render and retries on a later request. A fresh build can fail
+if GitHub is unavailable during prerendering.
 
 Mac downloads are disk images for Apple Silicon and Intel. The Windows button
 opens the Microsoft Store, with a portable ZIP on the downloads page.

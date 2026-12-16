@@ -1,11 +1,11 @@
 import { Suspense } from "react";
-import { latestRelease, platforms } from "../lib/downloads";
+import { platforms } from "../lib/downloads";
 import { softwareJsonLd } from "../lib/metadata";
 import { getLatestRelease } from "../lib/site-release";
 
 async function FileSize({ filename }: { filename: string }) {
   const release = await getLatestRelease();
-  const size = release?.sizes[filename];
+  const size = release.sizes[filename];
   return size ? <span>{size}</span> : null;
 }
 
@@ -25,7 +25,6 @@ export async function ReleaseInfo({
   showNotes?: boolean;
 }) {
   const release = await getLatestRelease();
-  if (!release) return <a href={latestRelease}>Latest release</a>;
   return (
     <>
       {showNotes ? "GitHub release" : "Release"} <b>{release.version}</b> ·{" "}
@@ -41,9 +40,7 @@ export async function ReleaseInfo({
 }
 
 export async function ReleaseNotes() {
-  const release = await getLatestRelease();
-  if (!release) return <a href={latestRelease}>Latest release notes »</a>;
-  const { published, date, version, url, notes } = release;
+  const { published, date, version, url, notes } = await getLatestRelease();
   return (
     <>
       <time dateTime={published}>{date}</time>

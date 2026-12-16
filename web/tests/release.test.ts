@@ -93,11 +93,11 @@ test("software markup tracks the release and escapes embedded HTML", () => {
   assert.deepEqual(app.downloadUrl, platforms.map(downloadUrl));
 });
 
-test("missing release data leaves download links intact", () => {
+test("missing release assets leave download links intact", () => {
   const release = parseRelease({ ...fixture(), assets: [] });
   assert.deepEqual(release.sizes, {});
-  const [, app] = JSON.parse(softwareJsonLd(null))["@graph"];
-  assert.equal(app.softwareVersion, undefined);
+  const [, app] = JSON.parse(softwareJsonLd(release))["@graph"];
+  assert.equal(app.softwareVersion, release.version);
   assert.deepEqual(app.downloadUrl, platforms.map(downloadUrl));
 });
 

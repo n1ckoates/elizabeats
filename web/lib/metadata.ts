@@ -58,7 +58,7 @@ export function pageMetadata(path: keyof typeof pages): Metadata {
   };
 }
 
-export function softwareJsonLd(release: Release | null) {
+export function softwareJsonLd(release: Release) {
   const appId = siteUrl + "/#app";
   const data = {
     "@context": "https://schema.org",
@@ -83,9 +83,9 @@ export function softwareJsonLd(release: Release | null) {
         applicationCategory: "MultimediaApplication",
         applicationSubCategory: "Radio playout",
         operatingSystem: ["macOS", "Windows", "Linux"],
-        softwareVersion: release?.version,
-        datePublished: release?.published,
-        releaseNotes: release?.url,
+        softwareVersion: release.version,
+        datePublished: release.published,
+        releaseNotes: release.url,
         license: repository + "/blob/HEAD/LICENSE",
         isAccessibleForFree: true,
         offers: {
