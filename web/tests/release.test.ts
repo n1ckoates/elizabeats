@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { detectPlatform, platforms } from "../lib/downloads.ts";
+import {
+  detectPlatform,
+  platforms,
+  primaryDownload,
+} from "../lib/downloads.ts";
 import { parseRelease, summarize } from "../lib/release.ts";
 
 test("Knope headings take priority over duplicate commit bullets", () => {
@@ -33,34 +37,63 @@ test("handle bullet-only and original paragraph releases", () => {
   );
 });
 
-test("use the published date and the assets from that specific release", () => {
-  const release = {
-    tag_name: "v1.0.2",
+function fixture(macFiles: string[]) {
+  return {
+    tag_name: "v1.0.5",
     published_at: "2026-11-02T05:04:00Z",
-    html_url: "https://example.org/v1.0.2",
+    html_url: "https://example.org/v1.0.5",
     body: null,
-    assets: platforms
-      .flatMap((p) => [p.installer, p.portable])
-      .filter(Boolean)
-      .map((file) => ({
+    assets: [...macFiles, "Windows-Portable.zip", "Linux.AppImage"].map(
+      (file) => ({
         name: "Elizabeats-" + file,
-        browser_download_url: "https://example.org/v1.0.2/" + file,
+        browser_download_url: "https://example.org/v1.0.5/" + file,
         size: 14500000,
-      })),
+      }),
+    ),
   };
-  const parsed = parseRelease(release);
-  assert.equal(parsed.version, "1.0.2");
+}
+const diskImages = ["macOS-AppleSilicon.dmg", "macOS-Intel.dmg"];
+const legacyZips = [
+  "macOS-AppleSilicon-Portable.zip",
+  "macOS-Intel-Portable.zip",
+];
+
+test("use the published date and prefer disk images for both Macs", () => {
+  const parsed = parseRelease(fixture([...diskImages, ...legacyZips]));
+  assert.equal(parsed.version, "1.0.5");
   assert.equal(parsed.date, "November 1, 2026");
-  assert.equal(Object.keys(parsed.downloads).length, 7);
-  assert.deepEqual(parsed.downloads["Windows-Setup.exe"], {
+  assert.equal(parsed.downloads.macFormat, "DMG");
+  assert.deepEqual(parsed.downloads["mac-arm"], {
     size: "14.5 MB",
-    url: "https://example.org/v1.0.2/Windows-Setup.exe",
+    url: "https://example.org/v1.0.5/macOS-AppleSilicon.dmg",
   });
-  release.assets.pop();
-  assert.throws(() => parseRelease(release), /Missing download/);
+  assert.match(parsed.downloads["mac-intel"].url, /Intel\.dmg$/);
 });
 
-test("suggest desktop installers, leaving the chooser on phones and tablets", async () => {
+test("support releases before DMGs without hiding a partial upload", () => {
+  const { downloads } = parseRelease(fixture(legacyZips));
+  assert.equal(downloads.macFormat, "ZIP");
+  assert.match(downloads["mac-intel"].url, /Intel-Portable\.zip$/);
+  assert.throws(
+    () => parseRelease(fixture([diskImages[0], ...legacyZips])),
+    /macOS-Intel.dmg/,
+  );
+  const incomplete = fixture(diskImages);
+  incomplete.assets.pop();
+  assert.throws(() => parseRelease(incomplete), /Missing download/);
+});
+
+test("Windows defaults to the Store, with a portable ZIP as the alternative", () => {
+  const { downloads } = parseRelease(fixture(diskImages));
+  const windows = platforms.find((p) => p.id === "windows")!;
+  assert.equal(
+    primaryDownload(windows, downloads).url,
+    "https://apps.microsoft.com/detail/9n2zwrw8h344",
+  );
+  assert.match(downloads.windows.url, /Windows-Portable\.zip$/);
+});
+
+test("suggest desktop downloads, leaving the chooser on phones and tablets", async () => {
   const browser = { userAgent: "Macintosh", maxTouchPoints: 0 };
   assert.equal(await detectPlatform(browser), "mac-arm");
   assert.equal(

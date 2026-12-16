@@ -10,6 +10,12 @@ for both the homepage and the download page. Restart the dev server to pick
 up a release. Only development can reuse a local snapshot if GitHub is
 unavailable. A production build fails if any expected download is missing.
 
+The site uses both Mac disk images as a pair. For older releases without
+DMGs, it shows the Mac ZIPs and their corresponding instructions. The Windows
+button opens the Microsoft Store, with a portable ZIP on the downloads page.
+The Finder illustration and disk image share `public/images/mac-install.svg`.
+Keep the arrow aligned with the icon positions in `../scripts/dmg-settings.py`.
+
 ## Vercel
 
 1. Connect the GitHub repository with `web` as the root directory, Next.js

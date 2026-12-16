@@ -25,7 +25,7 @@ export default function Home() {
           <h2>Download Elizabeats</h2>
           <QuickDownload downloads={downloads}>
             <div className={styles.version}>
-              Version <b>{version}</b> &nbsp; • &nbsp; {releaseDate}
+              Release <b>{version}</b> · {releaseDate}
             </div>
           </QuickDownload>
         </section>

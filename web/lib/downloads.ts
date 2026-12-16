@@ -1,42 +1,37 @@
 export const repository = "https://github.com/n1ckoates/elizabeats";
 
+export const microsoftStore = "https://apps.microsoft.com/detail/9n2zwrw8h344";
+
 export const platforms = [
   {
     id: "mac-arm",
     name: "Mac",
     variant: "Apple Silicon",
     label: "Apple Silicon",
-    installer: "macOS-AppleSilicon-Setup.pkg",
-    portable: "macOS-AppleSilicon-Portable.zip",
   },
-  {
-    id: "mac-intel",
-    name: "Mac",
-    variant: "Intel",
-    label: "Intel Mac",
-    installer: "macOS-Intel-Setup.pkg",
-    portable: "macOS-Intel-Portable.zip",
-  },
-  {
-    id: "windows",
-    name: "Windows",
-    variant: "",
-    label: "Windows",
-    installer: "Windows-Setup.exe",
-    portable: "Windows-Portable.zip",
-  },
-  {
-    id: "linux",
-    name: "Linux",
-    variant: "",
-    label: "Linux",
-    installer: "Linux.AppImage",
-    portable: null,
-  },
+  { id: "mac-intel", name: "Mac", variant: "Intel", label: "Intel Mac" },
+  { id: "windows", name: "Windows", variant: "", label: "Windows" },
+  { id: "linux", name: "Linux", variant: "", label: "Linux" },
 ] as const;
 
 export type Platform = (typeof platforms)[number];
-export type Downloads = Record<string, { url: string; size: string }>;
+export type MacFormat = "DMG" | "ZIP";
+type Download = { url: string; size: string };
+export type Downloads = Record<Platform["id"], Download> & {
+  macFormat: MacFormat;
+};
+
+export function primaryDownload(platform: Platform, downloads: Downloads) {
+  if (platform.id === "windows") {
+    return { url: microsoftStore, detail: "Microsoft Store" };
+  }
+  const { url, size } = downloads[platform.id];
+  const format =
+    platform.id === "linux"
+      ? "AppImage"
+      : platform.variant + " " + downloads.macFormat;
+  return { url, detail: format + " · " + size };
+}
 
 type Browser = Pick<Navigator, "userAgent" | "maxTouchPoints"> & {
   userAgentData?: {
