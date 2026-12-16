@@ -130,7 +130,7 @@ export function InstallerList({ downloads }: { downloads: Downloads }) {
                   href={file.url}
                   onClick={name === "Mac" ? showGuide : undefined}
                 >
-                  {label} {file.size && <span>{file.size}</span>}
+                  {label} <span>{file.size}</span>
                 </a>
               </div>
             </section>

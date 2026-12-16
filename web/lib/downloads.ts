@@ -15,7 +15,7 @@ export const platforms = [
 ] as const;
 
 export type Platform = (typeof platforms)[number];
-type Download = { url: string; size?: string };
+type Download = { url: string; size: string };
 export type Downloads = Record<Platform["id"], Download>;
 
 export function primaryDownload(platform: Platform, downloads: Downloads) {
@@ -25,7 +25,7 @@ export function primaryDownload(platform: Platform, downloads: Downloads) {
   const { url, size } = downloads[platform.id];
   const format =
     platform.id === "linux" ? "AppImage" : platform.variant + " DMG";
-  return { url, detail: size ? format + " · " + size : format };
+  return { url, detail: format + " · " + size };
 }
 
 type Browser = Pick<Navigator, "userAgent" | "maxTouchPoints"> & {

@@ -7,8 +7,8 @@ in this directory. Run `pnpm test`, `pnpm typecheck` and
 
 The homepage and download page share a cached GitHub release. Next.js
 prerenders the version, publication date (Pacific time), notes, downloads
-and structured data. Production requires every download to be published.
-Local and preview builds can show planned links without file sizes.
+and structured data. Local, preview and production builds all use the
+latest published release and require all four downloads and their sizes.
 
 Mac downloads are disk images for Apple Silicon and Intel. The Windows button
 opens the Microsoft Store, with a portable ZIP on the downloads page.
@@ -34,9 +34,9 @@ trigger a build. Editing the changelog alone does not.
 
 After Knope publishes the downloads, the **Refresh website release data** job
 sends an authenticated POST to `https://elizabeats.nickoates.com/api/revalidate`.
-HTTP 204 means the release cache was invalidated. Each affected page refreshes
-on its next request. The cache also revalidates on access after a day as a
-fallback. No Vercel deployment is required for a release.
+HTTP 204 means the cached release was marked stale. The next visitor can see
+the previous release while Next.js refreshes it in the background. The cache
+also revalidates on access after a day as a fallback.
 
 If the job fails, check that the secret matches in both places and rerun the
 failed job. A missing server secret returns 503 and invalid credentials return

@@ -14,7 +14,5 @@ export async function getLatestRelease() {
   );
   if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}`);
 
-  return parseRelease(await response.json(), {
-    preview: process.env.VERCEL_ENV !== "production",
-  });
+  return parseRelease(await response.json());
 }

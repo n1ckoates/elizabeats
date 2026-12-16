@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { cacheLife } from "next/cache";
 import { Source_Sans_3 } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,12 +11,6 @@ import styles from "./site.module.css";
 const sourceSans = Source_Sans_3({ subsets: ["latin"] });
 
 export const viewport: Viewport = { themeColor: "#adcfec" };
-
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
-  return new Date().getFullYear();
-}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -52,8 +45,7 @@ export default function RootLayout({
           <main>{children}</main>
           <footer className={styles.footer}>
             <span>
-              © <CopyrightYear />{" "}
-              <a href="https://nickoates.com">Nick Oates</a>
+              © 2026 <a href="https://nickoates.com">Nick Oates</a>
             </span>
             <span>
               <Link href="/privacy">Privacy</Link> ·{" "}

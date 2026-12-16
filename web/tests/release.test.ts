@@ -38,25 +38,27 @@ test("handle bullet-only and original paragraph releases", () => {
   );
 });
 
-function fixture(macFiles: string[]) {
+function fixture() {
   return {
     tag_name: "v1.0.5",
     published_at: "2026-11-02T05:04:00Z",
     html_url: "https://example.org/v1.0.5",
     body: null,
-    assets: [...macFiles, "Windows-Portable.zip", "Linux.AppImage"].map(
-      (file) => ({
-        name: "Elizabeats-" + file,
-        browser_download_url: "https://example.org/v1.0.5/" + file,
-        size: 14500000,
-      }),
-    ),
+    assets: [
+      "macOS-AppleSilicon.dmg",
+      "macOS-Intel.dmg",
+      "Windows-Portable.zip",
+      "Linux.AppImage",
+    ].map((file) => ({
+      name: "Elizabeats-" + file,
+      browser_download_url: "https://example.org/v1.0.5/" + file,
+      size: 14500000,
+    })),
   };
 }
-const diskImages = ["macOS-AppleSilicon.dmg", "macOS-Intel.dmg"];
 
 test("use the published date and disk images for both Macs", () => {
-  const parsed = parseRelease(fixture(diskImages));
+  const parsed = parseRelease(fixture());
   assert.equal(parsed.version, "1.0.5");
   assert.equal(parsed.date, "November 1, 2026");
   assert.deepEqual(parsed.downloads["mac-arm"], {
@@ -64,10 +66,14 @@ test("use the published date and disk images for both Macs", () => {
     url: "https://example.org/v1.0.5/macOS-AppleSilicon.dmg",
   });
   assert.match(parsed.downloads["mac-intel"].url, /Intel\.dmg$/);
+  assert.equal(
+    primaryDownload(platforms[0], parsed.downloads).detail,
+    "Apple Silicon DMG · 14.5 MB",
+  );
 });
 
 test("software markup tracks the release and escapes embedded HTML", () => {
-  const release = parseRelease(fixture(diskImages));
+  const release = parseRelease(fixture());
   release.version = "1.0.5</script>";
   const json = softwareJsonLd(release);
   assert.doesNotMatch(json, /</);
@@ -82,25 +88,16 @@ test("software markup tracks the release and escapes embedded HTML", () => {
   );
 });
 
-test("production requires every download, including both DMGs", () => {
-  for (const asset of fixture(diskImages).assets) {
-    const incomplete = fixture(diskImages);
+test("require every download, including both DMGs", () => {
+  for (const asset of fixture().assets) {
+    const incomplete = fixture();
     incomplete.assets = incomplete.assets.filter((a) => a.name !== asset.name);
     assert.throws(() => parseRelease(incomplete), /Missing download/);
   }
 });
 
-test("previews link to upcoming DMGs without inventing file sizes", () => {
-  const { downloads } = parseRelease(fixture([]), { preview: true });
-  assert.deepEqual(primaryDownload(platforms[0], downloads), {
-    url: "https://github.com/n1ckoates/elizabeats/releases/latest/download/Elizabeats-macOS-AppleSilicon.dmg",
-    detail: "Apple Silicon DMG",
-  });
-  assert.match(downloads["mac-intel"].url, /Intel\.dmg$/);
-});
-
 test("Windows defaults to the Store, with a portable ZIP as the alternative", () => {
-  const { downloads } = parseRelease(fixture(diskImages));
+  const { downloads } = parseRelease(fixture());
   const windows = platforms.find((p) => p.id === "windows")!;
   assert.equal(
     primaryDownload(windows, downloads).url,

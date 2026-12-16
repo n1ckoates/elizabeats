@@ -1,7 +1,7 @@
 import { toString } from "mdast-util-to-string";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
-import { repository, type Downloads } from "./downloads.ts";
+import type { Downloads } from "./downloads.ts";
 
 export interface GitHubRelease {
   tag_name: string;
@@ -34,14 +34,11 @@ export function summarize(markdown: string) {
   };
 }
 
-export function parseRelease(release: GitHubRelease, { preview = false } = {}) {
+export function parseRelease(release: GitHubRelease) {
   function file(name: string) {
     const filename = "Elizabeats-" + name;
     const asset = release.assets.find((a) => a.name === filename);
     if (!asset) {
-      // Let local and preview builds display upcoming downloads before publication.
-      if (preview)
-        return { url: repository + "/releases/latest/download/" + filename };
       throw new Error(`Missing download in ${release.tag_name}: ${name}`);
     }
     return {

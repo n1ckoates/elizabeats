@@ -12,6 +12,6 @@ export async function POST(request: Request) {
     return new Response(null, { status: 401 });
   }
 
-  revalidateTag(releaseTag, { expire: 0 });
+  revalidateTag(releaseTag, "max");
   return new Response(null, { status: 204 });
 }
