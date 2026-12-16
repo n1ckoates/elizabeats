@@ -32,11 +32,10 @@ runs:
     # No install here: crates/botguard/build.rs runs `pnpm install` itself.
     - uses: pnpm/setup@v3
       with:
-        version: 12
         runtime: node@26
         install: false
         cache: true
-        cache-dependency-path: crates/botguard/js/pnpm-lock.yaml
+        cache-dependency-path: pnpm-lock.yaml
 
     - name: Install Rust
       shell: bash

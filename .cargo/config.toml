@@ -1,3 +1,9 @@
 [alias]
 lint = "clippy --workspace --all-targets -- -D warnings"
 lint-fix = "clippy --workspace --all-targets --fix --allow-dirty --allow-staged"
+
+# >>> pnpm-managed cargo sources >>>
+[[include]]
+path = "../.pnpm/crates/config.toml"
+optional = true
+# <<< pnpm-managed cargo sources <<<

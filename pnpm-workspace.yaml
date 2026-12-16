@@ -1,0 +1,10 @@
+packages:
+  - crates/botguard/js
+  - web
+
+cargo:
+  enabled: ${ELIZABEATS_INSTALL_CARGO:-true}
+
+allowBuilds:
+  esbuild: true
+  "@scarf/scarf": false

@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "ELIZABEATS_INSTALL_CARGO=false pnpm --filter elizabeats-web install --frozen-lockfile"
+}
