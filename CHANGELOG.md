@@ -2,6 +2,18 @@
 
 All notable changes to Elizabeats. Entries come from the files in `.changeset/` (see `knope.toml`).
 
+## 1.0.5
+
+### Fixes
+
+#### Elizabeats for Mac now comes as a DMG
+
+The new drag-and-drop disk image replaces the separate installer and ZIP downloads for both Apple Silicon and Intel Macs.
+
+#### The Microsoft Store replaces the standalone Windows installer
+
+Elizabeats is still available as a portable ZIP for Windows users who prefer to run it without installing it.
+
 ## 1.0.4
 
 ### Fixes
