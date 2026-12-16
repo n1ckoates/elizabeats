@@ -117,20 +117,18 @@
 }
 .frame {
   display: block;
-  padding: 8px 8px 4px;
-  background: #edf4fa;
-  border: 1px solid #b5cee1;
-  border-radius: 6px;
   text-align: center;
   text-decoration: none;
   cursor: zoom-in;
 }
-.frame img {
+.frame img,
+.viewer img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #abb8c1;
-  border-radius: 6px;
+  border-radius: 1.3% / 2.263%;
+}
+.frame img {
   box-shadow: 0 1px 4px #32597733;
 }
 .frame span {
@@ -193,12 +191,6 @@
 .viewer a {
   display: block;
   cursor: zoom-in;
-}
-.viewer img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 1.3% / 2.263%;
 }
 .home aside section,
 .installers section {
