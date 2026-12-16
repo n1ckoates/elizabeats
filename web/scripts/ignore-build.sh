@@ -6,6 +6,20 @@ if [[ -z "$previous" || "$previous" == "$(git rev-parse HEAD)" ]]; then
   exit 1
 fi
 
-# Compare against the last successful deployment, including multi-commit
-# pushes. If shallow history is insufficient, build rather than miss a change.
-git diff --quiet "$previous" HEAD -- . ':(top)CHANGELOG.md' || exit 1
+# Vercel runs this from web/. Include every commit since the last deployment.
+git diff --quiet "$previous" HEAD -- . || exit 1
+
+# The release hook can run through this filter too. A release PR bumps the
+# version before the downloads exist, so wait for GitHub to publish it.
+[[ ${VERCEL_ENV:-} == production ]] || exit 0
+app_version() {
+  git show "$1:Cargo.toml" | sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p'
+}
+version=$(app_version HEAD)
+[[ "$version" != "$(app_version "$previous")" ]] || exit 0
+
+# A 404 means the release is still pending. On other errors let the build
+# fetch and validate the release instead of silently missing the update.
+status=$(curl --silent --show-error --max-time 8 --output /dev/null --write-out '%{http_code}' \
+  "https://api.github.com/repos/n1ckoates/elizabeats/releases/tags/v$version")
+[[ "$status" == 404 ]]

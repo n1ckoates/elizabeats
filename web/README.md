@@ -27,6 +27,12 @@ Keep the arrow aligned with the icon positions in `../scripts/dmg-settings.py`.
 3. In GitHub's **Settings → Secrets and variables → Actions**, add the URL
    as a repository secret named `VERCEL_DEPLOY_HOOK`.
 
+For Git pushes, `vercel.json` runs `scripts/ignore-build.sh` from this directory.
+Changes under `web/` trigger a build. Editing the changelog alone does not.
+When the app version changes, the production filter checks whether that
+release has been published so the initial version bump can be skipped and
+the subsequent deploy hook can rebuild the site.
+
 The **Refresh website** job runs after Knope publishes the downloads. It
 requests a new build independently of Microsoft Store certification. If the
 secret is missing, the job emits a warning and skips the request. A successful
