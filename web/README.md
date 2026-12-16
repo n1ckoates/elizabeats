@@ -1,7 +1,8 @@
 # Elizabeats website
 
-Use Node.js 24 and pnpm in this directory. Run `pnpm install` and
-`pnpm dev` for local development. Run `pnpm test`, `pnpm typecheck` and
+Use Node.js 24 and pnpm 12. Install from the repository root as described
+in the [development guide](../README.md#development), then run `pnpm dev`
+in this directory. Run `pnpm test`, `pnpm typecheck` and
 `pnpm build` to check the site and prerender the pages for production.
 
 The dev and build commands fetch the latest published GitHub release once.
@@ -28,7 +29,8 @@ Keep the arrow aligned with the icon positions in `../scripts/dmg-settings.py`.
    as a repository secret named `VERCEL_DEPLOY_HOOK`.
 
 For Git pushes, `vercel.json` runs `scripts/ignore-build.sh` from this directory.
-Changes under `web/` trigger a build. Editing the changelog alone does not.
+Changes under `web/` or to the root pnpm manifest, configuration or lockfile
+trigger a build. Editing the changelog alone does not.
 When the app version changes, the production filter checks whether that
 release has been published so the initial version bump can be skipped and
 the subsequent deploy hook can rebuild the site.

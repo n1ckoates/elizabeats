@@ -6,8 +6,9 @@ if [[ -z "$previous" || "$previous" == "$(git rev-parse HEAD)" ]]; then
   exit 1
 fi
 
-# Vercel runs this from web/. Include every commit since the last deployment.
-git diff --quiet "$previous" HEAD -- . || exit 1
+# Vercel runs this from web/. The workspace install also uses the root files.
+git diff --quiet "$previous" HEAD -- . ':(top)package.json' \
+  ':(top)pnpm-workspace.yaml' ':(top)pnpm-lock.yaml' || exit 1
 
 # The release hook can run through this filter too. A release PR bumps the
 # version before the downloads exist, so wait for GitHub to publish it.
