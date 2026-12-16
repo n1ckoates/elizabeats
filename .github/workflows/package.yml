@@ -26,14 +26,12 @@ jobs:
           - name: macOS Apple Silicon
             slug: macos-arm64
             os: macos-latest
-            installer: target/dist/*-Setup.pkg
-            portable: target/dist/*-Portable.zip
+            installer: target/dist/*.dmg
           - name: macOS Intel
             slug: macos-x64
             os: macos-latest
             target: x86_64-apple-darwin
-            installer: target/dist/*-Setup.pkg
-            portable: target/dist/*-Portable.zip
+            installer: target/dist/*.dmg
           - name: Windows
             slug: windows
             os: windows-latest
@@ -75,7 +73,14 @@ jobs:
         shell: bash
         run: cargo build --profile "$PROFILE" -p elizabeats ${TARGET:+--target "$TARGET"}
       - if: runner.os == 'macOS'
-        run: scripts/compile-macos-icon.sh
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Prepare the Mac icon and disk image tools
+        if: runner.os == 'macOS'
+        run: |
+          scripts/compile-macos-icon.sh
+          python -m pip install dmgbuild==2.0.0
       - name: Package
         shell: bash
         env:

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Packages a release build with Velopack: an installer and a portable copy
-# that update themselves from the GitHub releases (see crates/app/src/updates.rs).
+# Packages the app and Velopack update feed for one platform.
 #
 # Usage: scripts/package.sh <version> [rust-target]
 #   version      e.g. 1.0.0, or 1.0.0-dev.42 for CI test builds
@@ -8,7 +7,7 @@
 #
 # Build first: cargo build --release -p elizabeats [--target <rust-target>].
 # PROFILE names the Cargo profile it was built with, if not release.
-# On macOS, run scripts/compile-macos-icon.sh first for the macOS 26 icon.
+# On macOS, install dmgbuild 2.0.0 and run scripts/compile-macos-icon.sh first.
 # With VELOPACK_DELTAS=1 and GITHUB_TOKEN set, the previous release is
 # downloaded first so updates from it can be small deltas.
 #
@@ -62,7 +61,7 @@ case $channel in
     # Ad-hoc signing ("-": no certificate) after Velopack adds its updater to
     # the bundle. Without it the bundle's signature is broken and macOS calls
     # the downloaded app "damaged" instead of "from an unidentified developer".
-    extra=(--signAppIdentity -)
+    extra=(--signAppIdentity - --noInst)
     ;;
   win)
     cp "$bin_dir/elizabeats.exe" "$stage/"
@@ -93,25 +92,31 @@ vpk pack \
   --outputDir "$out" \
   ${extra[@]+"${extra[@]}"}
 
-# The downloads. Releases use names that never change (e.g.
-# Elizabeats-Windows-Setup.exe), so links to releases/latest/download/<name>
-# always get the newest version; test builds say which build they are
-# (e.g. Elizabeats-1.0.2-dev.57-Windows-Setup.exe).
+# Stable downloads keep the same filenames. Dev builds include their version.
 if [[ "$version" == *-* ]]; then
   name=Elizabeats-$version-$platform
 else
   name=Elizabeats-$platform
 fi
 shopt -s nullglob
-for file in "$out"/*-Setup.exe "$out"/*-Setup.pkg; do
-  cp "$file" "target/dist/$name-Setup.${file##*.}"
-done
-for file in "$out"/*-Portable.zip; do
-  cp "$file" "target/dist/$name-Portable.zip"
-done
-for file in "$out"/*.AppImage; do
-  cp "$file" "target/dist/$name.AppImage"
-done
+case $channel in
+  osx-*)
+    # The portable bundle includes Velopack's updater and final ad hoc signature.
+    # Stage it separately from the original input to avoid merging the bundles.
+    dmg=$stage/dmg
+    mkdir -p "$dmg"
+    ditto -x -k "$out"/*-Portable.zip "$dmg"
+    codesign --verify --deep --strict "$dmg/Elizabeats.app"
+    sips -s format png web/public/images/mac-install.svg --out "$dmg/background@2x.png"
+    sips -Z 560 "$dmg/background@2x.png" --out "$dmg/background.png"
+    dmgbuild -s scripts/dmg-settings.py -D stage="$dmg" Elizabeats "target/dist/$name.dmg"
+    ;;
+  win)
+    cp "$out"/*-Setup.exe "target/dist/$name-Setup.exe"
+    cp "$out"/*-Portable.zip "target/dist/$name-Portable.zip"
+    ;;
+  linux) cp "$out"/*.AppImage "target/dist/$name.AppImage" ;;
+esac
 # What the updater reads: this version's packages and the channel's feed.
 for file in "$out"/*-"$version"-*.nupkg "$out/releases.$channel.json"; do
   cp "$file" target/dist/
