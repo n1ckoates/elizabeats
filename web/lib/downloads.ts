@@ -1,6 +1,8 @@
-// Release asset names stay the same between versions, so these always point
-// at the newest release.
 const latest = "https://github.com/n1ckoates/elizabeats/releases/latest/download";
+
+// The redesigned site will link to DMGs. Keep these older Mac downloads
+// working when the next release drops the PKG and ZIP.
+const legacyMac = "https://github.com/n1ckoates/elizabeats/releases/download/v1.0.4";
 
 export const releaseNotes = "https://github.com/n1ckoates/elizabeats/releases/latest";
 
@@ -19,8 +21,8 @@ export const platforms: Platform[] = [
 		name: "macOS (Apple Silicon)",
 		button: "Download for macOS",
 		files: [
-			{ label: "Installer (.pkg)", url: `${latest}/Elizabeats-macOS-AppleSilicon-Setup.pkg` },
-			{ label: "Portable (.zip)", url: `${latest}/Elizabeats-macOS-AppleSilicon-Portable.zip` },
+			{ label: "Installer (.pkg)", url: `${legacyMac}/Elizabeats-macOS-AppleSilicon-Setup.pkg` },
+			{ label: "Portable (.zip)", url: `${legacyMac}/Elizabeats-macOS-AppleSilicon-Portable.zip` },
 		],
 	},
 	{
@@ -28,8 +30,8 @@ export const platforms: Platform[] = [
 		name: "macOS (Intel)",
 		button: "Download for macOS",
 		files: [
-			{ label: "Installer (.pkg)", url: `${latest}/Elizabeats-macOS-Intel-Setup.pkg` },
-			{ label: "Portable (.zip)", url: `${latest}/Elizabeats-macOS-Intel-Portable.zip` },
+			{ label: "Installer (.pkg)", url: `${legacyMac}/Elizabeats-macOS-Intel-Setup.pkg` },
+			{ label: "Portable (.zip)", url: `${legacyMac}/Elizabeats-macOS-Intel-Portable.zip` },
 		],
 	},
 	{
