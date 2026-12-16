@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { cacheLife } from "next/cache";
 import { Source_Sans_3 } from "next/font/google";
 import Image from "next/image";
@@ -10,6 +10,8 @@ import "./globals.css";
 import styles from "./site.module.css";
 
 const sourceSans = Source_Sans_3({ subsets: ["latin"] });
+
+export const viewport: Viewport = { themeColor: "#adcfec" };
 
 async function CopyrightYear() {
   "use cache";
