@@ -37,9 +37,9 @@ export const platforms: Platform[] = [
 	{
 		id: "windows",
 		name: "Windows",
-		button: "Download for Windows",
+		button: "Get it from the Microsoft Store",
 		files: [
-			{ label: "Installer (.exe)", url: `${latest}/Elizabeats-Windows-Setup.exe` },
+			{ label: "Microsoft Store", url: "https://apps.microsoft.com/detail/9n2zwrw8h344" },
 			{ label: "Portable (.zip)", url: `${latest}/Elizabeats-Windows-Portable.zip` },
 		],
 	},

@@ -66,6 +66,7 @@ case $channel in
   win)
     cp "$bin_dir/elizabeats.exe" "$stage/"
     pack_dir=$stage main_exe=elizabeats.exe icon=assets/icon.ico
+    extra=(--noInst)
     ;;
   linux)
     cp "$bin_dir/elizabeats" "$stage/"
@@ -111,10 +112,7 @@ case $channel in
     sips -Z 560 "$dmg/background@2x.png" --out "$dmg/background.png"
     dmgbuild -s scripts/dmg-settings.py -D stage="$dmg" Elizabeats "target/dist/$name.dmg"
     ;;
-  win)
-    cp "$out"/*-Setup.exe "target/dist/$name-Setup.exe"
-    cp "$out"/*-Portable.zip "target/dist/$name-Portable.zip"
-    ;;
+  win) cp "$out"/*-Portable.zip "target/dist/$name-Portable.zip" ;;
   linux) cp "$out"/*.AppImage "target/dist/$name.AppImage" ;;
 esac
 # What the updater reads: this version's packages and the channel's feed.
