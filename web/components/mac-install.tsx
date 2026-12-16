@@ -41,8 +41,7 @@ export function MacInstallSteps() {
       </li>
       <li>
         <strong>If macOS can’t verify the app</strong>
-        If you trust this download, go to{" "}
-        <b>System Settings → Privacy &amp; Security</b>. Click{" "}
+        Go to <b>System Settings → Privacy &amp; Security</b>. Click{" "}
         <b>Open Anyway</b> for Elizabeats and confirm with Touch ID or a
         password if prompted. You may need administrator access.
         <Image
