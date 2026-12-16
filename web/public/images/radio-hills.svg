@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 154" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0571cc"/>
+      <stop offset=".58" stop-color="#38b9f5"/>
+      <stop offset="1" stop-color="#caf9ff"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#cdf648"/>
+      <stop offset="1" stop-color="#55a520"/>
+    </linearGradient>
+    <linearGradient id="fg" x2="0" y2="1">
+      <stop stop-color="#9ed627"/>
+      <stop offset="1" stop-color="#328a1a"/>
+    </linearGradient>
+    <linearGradient id="cloud" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#def9ff" stop-opacity=".4"/>
+    </linearGradient>
+    <g id="puff">
+      <path fill="url(#cloud)" d="M0 28Q2 15 20 16Q23 4 43 9C52 -10 87 -9 89 14Q110 10 113 23Q128 20 137 28Z"/>
+    </g>
+    <path id="ray" d="M0 0L-57 -750H57Z"/>
+    <path id="tree" d="M0 0L-5 12H-3L-8 20H-4L-10 30H-1V34H1V30H10L4 20H8L3 12H5Z"/>
+  </defs>
+  <rect width="900" height="154" fill="url(#sky)"/>
+  <g transform="translate(670 141)" opacity=".11" fill="white">
+    <use href="#ray" transform="rotate(-81.82)"/>
+    <use href="#ray" transform="rotate(-65.45)"/>
+    <use href="#ray" transform="rotate(-49.09)"/>
+    <use href="#ray" transform="rotate(-32.73)"/>
+    <use href="#ray" transform="rotate(-16.36)"/>
+    <use href="#ray" transform="rotate(0)"/>
+    <use href="#ray" transform="rotate(16.36)"/>
+    <use href="#ray" transform="rotate(32.73)"/>
+    <use href="#ray" transform="rotate(49.09)"/>
+    <use href="#ray" transform="rotate(65.45)"/>
+    <use href="#ray" transform="rotate(81.82)"/>
+  </g>
+  <g opacity=".8">
+    <use href="#puff" transform="translate(515 56) scale(.77)"/>
+    <use href="#puff" transform="translate(794 32) scale(1.15)"/>
+    <use href="#puff" transform="translate(375 94) scale(1.34)"/>
+    <use href="#puff" transform="translate(605 86) scale(.46)"/>
+    <use href="#puff" transform="translate(757 90) scale(.7)"/>
+    <use href="#puff" transform="translate(-32 81) scale(1.4)"/>
+  </g>
+  <path fill="#59bdd0" d="M260 154Q445 135 568 95Q617 81 685 120Q823 80 900 92V154Z"/>
+  <path fill="url(#grass)" d="M0 112Q180 151 360 121T665 124Q811 158 900 108V155H0Z"/>
+  <g transform="translate(702 34)">
+    <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round">
+      <path d="M-9.9 -11.25a15 15 0 0 0 0 22.5M9.9 -11.25a15 15 0 0 1 0 22.5"/>
+      <path d="M-17.16 -19.5a26 26 0 0 0 0 39M17.16 -19.5a26 26 0 0 1 0 39"/>
+      <path d="M-24.42 -27.75a37 37 0 0 0 0 55.5M24.42 -27.75a37 37 0 0 1 0 55.5"/>
+    </g>
+    <g stroke="#164673" fill="none">
+      <path stroke-width="3.6" d="M-19 90L0 15L19 90M0 20V0"/>
+      <path stroke-width="2" d="M-16 81L11 61L-8 48L5 34H-5L8 48L-11 61L16 81M-17 81H17M-12 61H12M-8 48H8"/>
+    </g>
+    <circle r="5.5" fill="#ff5b30" stroke="#fff" stroke-width="2"/>
+  </g>
+  <path d="M384 155Q555 134 674 116T900 109V155Z" fill="url(#fg)"/>
+  <g fill="#337c29">
+    <use href="#tree" transform="translate(612 118.6) scale(0.45)"/>
+    <use href="#tree" transform="translate(626 109.96) scale(0.72)"/>
+    <use href="#tree" transform="translate(638 115.4) scale(0.55)"/>
+    <use href="#tree" transform="translate(763 96.2) scale(0.65)"/>
+    <use href="#tree" transform="translate(773 88.2) scale(0.9)"/>
+    <use href="#tree" transform="translate(782 99.4) scale(0.55)"/>
+    <use href="#tree" transform="translate(790 103.24) scale(0.43)"/>
+    <use href="#tree" transform="translate(854 99.4) scale(0.55)"/>
+    <use href="#tree" transform="translate(868 85) scale(1)"/>
+    <use href="#tree" transform="translate(880 77) scale(1.25)"/>
+    <use href="#tree" transform="translate(897 90.44) scale(0.83)"/>
+  </g>
+  <path d="M0 127Q177 113 326 142T663 129Q808 93 900 125V156H0Z" fill="url(#grass)"/>
+</svg>

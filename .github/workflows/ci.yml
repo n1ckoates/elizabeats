@@ -105,6 +105,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+  revalidate-website:
+    name: Refresh website release data
+    needs: release
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Mark the cached release as stale
+        env:
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $REVALIDATE_SECRET" \
+            https://elizabeats.nickoates.com/api/revalidate
+
   # Uses the built-in token, so GitHub won't run CI on the release PR. That's
   # fine: the release itself runs every check. Needs "Allow GitHub Actions to
   # create and approve pull requests" in Settings → Actions → General.

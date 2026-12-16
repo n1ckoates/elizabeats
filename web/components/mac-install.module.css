@@ -1,0 +1,203 @@
+.dialog {
+  width: min(730px, 96%);
+  max-height: 94dvh;
+  color: #2e404d;
+  padding: 0;
+  border: 1px solid #376b97;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px #08244180;
+  font-size: 15px;
+}
+.dialog::backdrop {
+  background: #001b35b0;
+}
+.dialog header,
+.dialog footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+}
+.dialog header {
+  border-bottom: 1px solid #93b4d4;
+  background: linear-gradient(#f2faff, #c3dff5);
+  text-shadow: 0 1px white;
+}
+.dialog header h2 {
+  font-size: 23px;
+  margin-bottom: 3px;
+  color: #164f83;
+}
+.dialog header button {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #164f83;
+  font:
+    26px Arial,
+    sans-serif;
+}
+.dialog footer {
+  justify-content: space-between;
+  background: #eff6fc;
+  border-top: 1px solid #c4d8eb;
+  font-size: 14px;
+}
+.dialog footer button {
+  flex-shrink: 0;
+  padding: 7px 26px;
+  background: linear-gradient(#429ada, #2077bc 48%, #0961a7 50%, #084882);
+  border: 1px solid #0e4b7c;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  text-shadow: 0 -1px #0b447e;
+  box-shadow: inset 0 1px #a0d9ff;
+}
+.dialog button:hover {
+  filter: brightness(1.15);
+}
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 16px 22px;
+  align-items: start;
+}
+.dialog .steps {
+  margin: 22px;
+}
+.steps li {
+  grid-column: 1;
+  padding-left: 36px;
+  counter-increment: step;
+}
+.steps strong::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: -36px;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(#439cdb, #08599b);
+  border: 1px solid #0e5790;
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  font:
+    bold 16px/26px Arial,
+    sans-serif;
+  text-shadow: 0 -1px #075087;
+}
+.steps strong {
+  position: relative;
+  display: block;
+  color: #164f83;
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.35;
+  margin-bottom: 3px;
+}
+.finder,
+.security {
+  width: 270px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px #193c5b30;
+}
+.finder {
+  overflow: hidden;
+  border: 1px solid #9ab2c7;
+}
+.titlebar {
+  position: relative;
+  background: linear-gradient(#fff, #e6ebef);
+  color: #334255;
+  font:
+    bold 13px/28px Arial,
+    sans-serif;
+  text-align: center;
+}
+.titlebar::before {
+  position: absolute;
+  content: "";
+  width: 8px;
+  height: 8px;
+  left: 10px;
+  top: 10px;
+  border-radius: 50%;
+  background: #ff6058;
+  box-shadow:
+    13px 0 #ffbe2f,
+    26px 0 #26c641;
+}
+.icons {
+  background: url(/images/mac-install.svg) center / cover;
+  aspect-ratio: 560/300;
+  display: flex;
+  justify-content: space-between;
+  font:
+    bold 12px Arial,
+    sans-serif;
+  color: #132942;
+  text-shadow: 0 1px 1px white;
+  padding-top: 11%;
+}
+.icons div {
+  width: 44%;
+  text-align: center;
+}
+.icons img {
+  display: block;
+  margin: 0 auto 3px;
+  width: 46%;
+  height: auto;
+}
+@media (min-width: 701px) {
+  .steps {
+    position: relative;
+    min-height: 336px;
+  }
+  .finder,
+  .security {
+    position: absolute;
+    right: 0;
+  }
+  .finder {
+    top: 0;
+  }
+  .security {
+    bottom: 0;
+  }
+}
+@media (max-width: 700px) {
+  .dialog header,
+  .dialog footer {
+    gap: 8px;
+    padding: 12px;
+  }
+  .dialog header img {
+    display: none;
+  }
+  .dialog header h2 {
+    font-size: 19px;
+  }
+  .dialog header p {
+    font-size: 14px;
+  }
+  .dialog .steps {
+    margin: 16px 12px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .finder,
+  .security {
+    display: block;
+    margin: 12px auto 0;
+  }
+}

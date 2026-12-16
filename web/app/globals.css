@@ -1,0 +1,60 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  background-color: #adcfec;
+  background-image: linear-gradient(#adcfec, #e2f1fb 54%, #c5ddef);
+  background-attachment: fixed;
+}
+body {
+  margin: 0;
+  padding: clamp(8px, 3vw, 32px) 12px;
+  color: #2e404d;
+  font-size: 17px;
+  line-height: 1.5;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-weight: 680;
+  line-height: 1.2;
+  color: #155f9c;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -0.45px;
+}
+h2 {
+  font-size: 21px;
+}
+a {
+  color: #005faa;
+  text-underline-offset: 1px;
+}
+a:hover {
+  color: #a23f00;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #ffac12;
+  outline-offset: 2px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}

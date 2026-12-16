@@ -7,4 +7,4 @@ cargo:
 
 allowBuilds:
   esbuild: true
-  "@scarf/scarf": false
+  sharp: true

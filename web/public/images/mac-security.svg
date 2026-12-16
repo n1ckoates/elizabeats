@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="142" viewBox="0 0 270 142">
+  <defs>
+    <linearGradient id="button" x2="0" y2="1">
+      <stop stop-color="#3c9bf9"/>
+      <stop offset="1" stop-color="#0766db"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="269" height="141" rx="10" fill="#f4f5f7" stroke="#aab9c8"/>
+  <circle cx="14" cy="15" r="4" fill="#ff6058"/>
+  <circle cx="27" cy="15" r="4" fill="#ffbe2f"/>
+  <circle cx="40" cy="15" r="4" fill="#26c641"/>
+  <g font-family="Arial,sans-serif" fill="#263543" font-size="12">
+    <text x="135" y="20" text-anchor="middle" font-weight="bold" font-size="13">Privacy &amp; Security</text>
+    <text x="14" y="46" font-weight="bold">Security</text>
+    <rect x="12" y="54" width="246" height="76" rx="7" stroke="#d2d8df" fill="white"/>
+    <text x="23" y="73">Elizabeats was blocked from opening.</text>
+    <rect x="138" y="89" width="108" height="27" rx="7" fill="url(#button)"/>
+    <text x="192" y="107" font-weight="bold" text-anchor="middle" fill="white">Open Anyway</text>
+  </g>
+  <path d="M70 104Q89 94 124 102M115 92L125 102L113 109" fill="none" stroke="#e0492c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
