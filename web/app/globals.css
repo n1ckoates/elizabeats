@@ -7,8 +7,11 @@ html {
   background-image: linear-gradient(#adcfec, #e2f1fb 54%, #c5ddef);
   background-attachment: fixed;
   /* Keeps centered content from jumping sideways between pages that do and
-     don't scroll when the browser uses classic scrollbars. */
-  scrollbar-gutter: stable;
+     don't scroll when the browser uses classic scrollbars: 100vw includes the
+     scrollbar and 100% doesn't, so this offsets by the scrollbar's width. Not
+     scrollbar-gutter, because browsers paint an empty gutter with the
+     background color only, leaving a flat strip beside the gradient. */
+  margin-left: calc(100vw - 100%);
 }
 body {
   margin: 0;
