@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <article className={styles.privacy}>
       <h1>Privacy Policy</h1>
       <p>
-        <em>Last updated November 3, 2026</em>
+        <em>Last updated December 16, 2026</em>
       </p>
 
       <p>
@@ -43,6 +43,16 @@ export default function PrivacyPage() {
           GitHub Privacy Statement
         </a>
         . Copies from the Microsoft Store are updated by the Store instead.
+      </p>
+
+      <h2>This website</h2>
+      <p>
+        This website uses{" "}
+        <a href="https://vercel.com/docs/analytics/privacy-policy">
+          Vercel Web Analytics
+        </a>{" "}
+        to count page views. It doesn't use cookies or identify you, and visits
+        are only reported in aggregate.
       </p>
 
       <h2>Questions?</h2>

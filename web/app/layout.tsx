@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Source_Sans_3 } from "next/font/google";
 import Image from "next/image";
@@ -54,6 +55,7 @@ export default function RootLayout({
             </span>
           </footer>
         </div>
+        <Analytics />
       </body>
     </html>
   );
