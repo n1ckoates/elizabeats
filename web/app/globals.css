@@ -6,6 +6,9 @@ html {
   background-color: #adcfec;
   background-image: linear-gradient(#adcfec, #e2f1fb 54%, #c5ddef);
   background-attachment: fixed;
+  /* Keeps centered content from jumping sideways between pages that do and
+     don't scroll when the browser uses classic scrollbars. */
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
