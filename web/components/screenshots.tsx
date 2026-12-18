@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { showModal } from "../lib/modal";
 import { screenshotUrl, type Screenshot } from "../lib/screenshots";
 import styles from "../app/site.module.css";
 
@@ -31,7 +32,7 @@ export function ScreenshotPreview({
             return;
           event.preventDefault();
           setTheme("light");
-          dialog.current?.showModal();
+          showModal(dialog.current);
         }}
       >
         <Image

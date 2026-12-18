@@ -56,6 +56,11 @@ button {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+/* The locked page has no scrollbar, so pad both sides by the width it had
+   (measured in lib/modal.ts) to stay centered where it was. */
+html:has(dialog[open]) {
+  margin-inline: var(--scrollbar-width, 0px);
+}
 @media (max-width: 600px) {
   body {
     padding: 0;

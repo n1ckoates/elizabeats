@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { showModal } from "../lib/modal";
 import styles from "./mac-install.module.css";
 
 function FinderIllustration() {
@@ -65,7 +66,7 @@ export function MacInstallDialog({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    dialog.current?.showModal();
+    showModal(dialog.current);
   }, []);
 
   return (
