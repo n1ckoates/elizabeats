@@ -1,5 +1,7 @@
 # dmgbuild settings. The arrow in mac-install.svg is centered at (280, 118).
 stage = defines["stage"]
+# LZMA. Much smaller than the default, ULFO, but only opens on macOS 10.15+.
+format = "ULMO"
 files = [stage + "/Elizabeats.app"]
 symlinks = {"Applications": "/Applications"}
 icon = "assets/icon.icns"
