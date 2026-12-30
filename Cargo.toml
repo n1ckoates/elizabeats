@@ -32,13 +32,21 @@ unwrap_used = "warn"
 expect_used = "warn"
 
 [profile.release]
-# Optimize for size: ~3.3 MiB smaller than opt-level 3. Audio decoding +
-# resampling still runs at ~145x real time (vs ~167x); measure with the
-# `decode_speed` benchmark in crates/audio before changing this.
-opt-level = "s"
+# Optimize for size. The audio path below stays at "s" because "z" makes
+# decoding + resampling ~8% slower; measure with the `decode_speed` benchmark in
+# crates/audio before changing this.
+opt-level = "z"
 lto = "fat"
 codegen-units = 1
 strip = "symbols"
+
+[profile.release.package]
+elizabeats-audio.opt-level = "s"
+rubato.opt-level = "s"
+symphonia-bundle-mp3.opt-level = "s"
+symphonia-codec-aac.opt-level = "s"
+symphonia-codec-vorbis.opt-level = "s"
+symphonia-core.opt-level = "s"
 
 # CI's dev builds: the same optimization level as release, but quicker to
 # build, at the cost of a slightly bigger app.
