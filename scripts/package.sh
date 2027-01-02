@@ -37,6 +37,7 @@ case "$(uname -s)" in
   *) echo "Unsupported OS: $(uname -s)" >&2; exit 1 ;;
 esac
 
+vpk=vpk
 extra=()
 stage=target/stage/$channel
 out=target/velopack/$channel
@@ -62,6 +63,18 @@ case $channel in
     # the bundle. Without it the bundle's signature is broken and macOS calls
     # the downloaded app "damaged" instead of "from an unidentified developer".
     extra=(--signAppIdentity - --noInst)
+
+    # Velopack bundles an updater for both Mac architectures, but each of our
+    # builds only runs on one. vpk replaces any updater already in the bundle,
+    # so trim the one inside a private copy of vpk.
+    app_arch=$(lipo -archs "$bin_dir/elizabeats")
+    vpk_version=$(sed -n 's/^velopack = "=\(.*\)"$/\1/p' crates/app/Cargo.toml)
+    vpk_dir=target/vpk/$channel
+    rm -rf "$vpk_dir"
+    dotnet tool install vpk --version "$vpk_version" --tool-path "$vpk_dir"
+    vpk=$vpk_dir/vpk
+    updater=$vpk_dir/.store/vpk/$vpk_version/vpk/$vpk_version/vendor/UpdateMac
+    lipo "$updater" -thin "$app_arch" -output "$updater"
     ;;
   win)
     cp "$bin_dir/elizabeats.exe" "$stage/"
@@ -80,7 +93,7 @@ if [[ "${VELOPACK_DELTAS:-}" == 1 ]]; then
     echo "No earlier release found; this release has no delta update."
 fi
 
-vpk pack \
+"$vpk" pack \
   --packId Elizabeats \
   --packVersion "$version" \
   --packTitle Elizabeats \
@@ -108,6 +121,13 @@ case $channel in
     mkdir -p "$dmg"
     ditto -x -k "$out"/*-Portable.zip "$dmg"
     codesign --verify --deep --strict "$dmg/Elizabeats.app"
+    # The installed updater installs the next update, so shipping one that
+    # can't run would leave people stuck on this version.
+    updater_arch=$(lipo -archs "$dmg/Elizabeats.app/Contents/MacOS/UpdateMac")
+    if [[ "$updater_arch" != "$app_arch" ]]; then
+      echo "The updater is built for $updater_arch, but the app for $app_arch" >&2
+      exit 1
+    fi
     sips -s format png web/public/images/mac-install.svg --out "$dmg/background@2x.png"
     sips -Z 560 "$dmg/background@2x.png" --out "$dmg/background.png"
     dmgbuild -s scripts/dmg-settings.py -D stage="$dmg" Elizabeats "target/dist/$name.dmg"
